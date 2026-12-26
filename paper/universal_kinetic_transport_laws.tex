@@ -1,0 +1,977 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{bm,tabularx,graphicx,placeins}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Five Exact Laws Set Universal Limits on Steady Linear Kinetic Charge and Heat Flow in Crystals},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{openquestion}{Open Question}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calJ}{\mathcal{J}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\bv}{\bm{v}}
+\newcommand{\bk}{\bm{k}}
+\newcommand{\bq}{\bm{q}}
+\newcommand{\bx}{\bm{x}}
+\newcommand{\bn}{\bm{n}}
+\newcommand{\bj}{\bm{j}}
+\newcommand{\bu}{\bm{u}}
+\newcommand{\bB}{\bm{B}}
+\newcommand{\bPi}{\bm{\Pi}}
+\newcommand{\bsigma}{\bm{\sigma}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title[Five Exact Laws for Kinetic Transport in Crystals]{Five Exact Laws Set Universal Limits on Steady Linear Kinetic Charge and Heat Flow in Crystals}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82C70; Secondary 35Q20, 49S05, 82D25}
+\keywords{Boltzmann--Peierls equation, complementary variational principles, superballistic transport, electron hydrodynamics, phonon transport, Corbino disk, magnetoresistance}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25643874}{December 26, 2026, 01:02 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/LBHGG.VXFHG}{mathpreprints.org/LBHGG.VXFHG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Charge and heat transport in crystals spans ballistic (Landauer--Sharvin--Casimir), hydrodynamic and superballistic (Gurzhi; Guo--Levitov--Falkovich), and diffusive (Ohm--Fourier--Peierls) regimes, yet no exact, collision-model-independent two-sided laws have governed the full crossover in finite two- and three-dimensional geometries or magnetic fields. Within the steady linearized Boltzmann--Peierls equation on arbitrary bounded Lipschitz domains with finite contacts, arbitrary partial-specularity walls ($p(\mathbf{x})\in[0,1]$, with reflection symmetry required only on $p>0$ segments), time-reversal-symmetric electronic Fermi surfaces or multi-branch phonon dispersions, and general densely defined, time-reversal-commuting self-adjoint positive-semidefinite collision operators conserving particle number or energy (without relaxation-time approximations, spectral-gap/closed-range assumptions, or $L^\infty$ maximum principles), we prove five exact universal laws for every steady kinetic solution. First, a parity-decomposed Fenchel--Legendre variational principle yields complementary upper and lower bounds on two-terminal conductance $G$ at zero magnetic field, attaining equality at the exact solution. Second, an unconditional magnetic Matthiessen--Sharvin--Fourier law proves $R(\Omega;\mathbf{B}) \ge (2 G_{\mathrm{Sh}}(\Gamma_H))^{-1} + (2 G_{\mathrm{Sh}}(\Gamma_C))^{-1} + R_{\mathrm{Ohm/Fourier}}(\Omega)$ for arbitrary bounded inhomogeneous fields $\mathbf{B}(\mathbf{x})$, establishing $2 G_{\mathrm{Sh}}(\Gamma_H)$ as a universal Corbino conductance ceiling. Third, non-RTA Stokes--Brinkman--Navier and averaged-stress bounds prove clean isotropic superballistic thresholds ($W/\ell_{2,\mathrm{eff}}>16/\pi^2$ in infinite-reservoir 2D slits; $a/\ell_{2,\mathrm{eff}}>9\pi/20$ in infinite-reservoir 3D orifices), isotropic closed-form 2D slit and 3D Sampson orifice ceilings valid for every wall specularity $p(\mathbf{x})\in[0,1]$ via vanishing deviatoric Stokes stress on flat barriers, and a matching two-sided Knudsen logarithmic strip sandwich. Fourth, the framework yields exact $D_{6h}/D_{4h}$ shear and rotational viscosities, Kato self-adjoint realization of gapless multi-branch three-phonon Peierls operators (under a.e.-finite weighted scattering rates), and two-mode tomographic strip bounds. Fifth, a nonlocal magnetic-field Cherkaiev--Gibiansky symmetrization proves finite-geometry Onsager--Casimir reciprocity $G(\mathbf{B})=G(-\mathbf{B})$, two-sided viscous negative magnetoresistance bounds with magneto-Knudsen suppression in strips, and a viscosity-independent positive $B^2$ Corbino resistance floor. Direct kinetic simulations across 156 cases confirm every tested bound with zero violations, and we benchmark the laws against published experiments on graphene, $\mathrm{PdCoO}_2$, graphite, and GaAs.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/LBHGG.VXFHG}{mathpreprints.org/LBHGG.VXFHG} and \href{https://github.com/david44hello/paper_universal_kinetic_transport_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 01:02 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25643874}{doi:10.5281/zenodo.25643874} (latest \href{https://doi.org/10.5281/zenodo.25643873}{25643873}) \textperiodcentered{} \href{https://github.com/david44hello/paper_universal_kinetic_transport_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+Understanding how electrical charge and thermal energy flow through finite crystalline conductors across length scales is one of the foundational problems of condensed matter physics. In the ballistic limit, conductance is limited by quantum or geometric mode counting at the contacts and constrictions~\cite{Casimir1938,Landauer1957,Sharvin1965}. In the diffusive limit, momentum-relaxing collisions with impurities, phonons, or umklapp processes establish local Ohm's or Fourier's laws~\cite{Peierls1929,Ziman1960}. Between these two extremes lies the hydrodynamic regime predicted by Gurzhi~\cite{Gurzhi1963,Gurzhi1968}, where rapid momentum-conserving collisions produce collective viscous flow, negative nonlocal resistance, Poiseuille profiles, and \emph{superballistic} conduction exceeding the Sharvin ballistic limit in constrictions and Corbino geometries~\cite{Molenkamp1994,deJongMolenkamp1995,NagaevAyvazyan2008,Tomadin2014,Bandurin2016,Moll2016,LevitovFalkovich2016,Guo2017,KrishnaKumar2017,Huberman2019,Machida2020,Kumar2022}.
+
+Despite remarkable experimental and theoretical progress across ultraclean graphene, $\mathrm{PdCoO}_2$, GaAs two-dimensional electron gases, and thin graphite, the quantitative theory of finite-geometry solid-state transport still relies overwhelmingly on two-rate relaxation-time approximations (RTAs), simplified circular Fermi surfaces, heuristic series-parallel resistance interpolations, or geometry-specific numerical Boltzmann solvers~\cite{Guo2017,Shytov2018,KiselevSchmalian2019,Shavit2019,Simoncelli2020,Varnavides2020,Raichev2022,Stern2022}. Three classical variational traditions stop short of a unified two-sided finite-geometry theory:
+\begin{enumerate}
+\item \emph{Bulk solid-state variational principles:} Kohler~\cite{Kohler1948} and Ziman~\cite{Ziman1960} established bulk zero-field variational principles for the linearized Boltzmann--Peierls equation, and Lucas and Hartnoll~\cite{LucasHartnoll2018} developed an elegant parity-eliminated \emph{one-sided} odd-parity upper bound on resistivity (lower bound on conductivity) in periodic inhomogeneous bulk fluids at $\bB=\bm{0}$. None of these includes finite contacts, partial-specularity walls, complementary conductance ceilings, or magnetic fields.
+\item \emph{Neutron transport and rarefied gas dynamics:} Vladimirov~\cite{Vladimirov1961}, Davis~\cite{Davis1966}, and Ackroyd~\cite{Ackroyd1978,Ackroyd1981} formulated even/odd parity complementary principles for zero-field neutron transport without momentum-conserving collision nullspaces ($\ker\calC_- = \{0\}$). In rarefied gas dynamics, Cercignani and Pagani~\cite{CercignaniPagani1966} and Loyalka~\cite{Loyalka1971} introduced stationary (indefinite, non-bounding) variational functionals for planar and cylindrical model-Boltzmann channel flows, while Cole and Pack~\cite{ColePack1975} obtained complementary bounds strictly in the collisionless Knudsen limit.
+\item \emph{Magnetic-field convexification:} Cherkaiev (Cherkaev) and Gibiansky~\cite{CherkaievGibiansky1994} and Milton~\cite{Milton2002} convexified local non-self-adjoint elliptic conductivity equations with Hall terms, without extension to nonlocal phase-space Boltzmann--Peierls transport, partial-specularity walls, or Hall viscosity~\cite{Steinberg1958,Alekseev2016,Scaffidi2017,Berdyugin2019}.
+\end{enumerate}
+
+In this paper we resolve these gaps simultaneously by proving five exact, complementary, collision-model-independent laws for the steady linearized two- and three-dimensional Boltzmann--Peierls equation in arbitrary bounded Lipschitz domains and inhomogeneous magnetic fields (Theorems~\ref{thm:complementary}--\ref{thm:magnetic}). Every proof is elementary, self-contained, and relies on exact algebraic completion of squares rather than $L^\infty$ maximum principles; the general complementary variational principles (Theorems~\ref{thm:complementary} and~\ref{thm:magnetic}(1)--(3)) attain exact equality at the true kinetic solution, while Theorems~\ref{thm:matthiessen}--\ref{thm:anisotropic} and~\ref{thm:magnetic}(4) derive explicit closed-form floors, ceilings, and regime bounds from them.
+
+\section{Unified Kinetic Setting and Standing Hypotheses}
+\label{sec:setup}
+
+\subsection{Unified Electron--Phonon Dictionary}
+All results apply simultaneously to linearized steady-state \emph{electronic charge transport} and \emph{phononic thermal transport} in a single phase-space Hilbert space $\calH := L^2(\calA, d\mu)$ with inner product $\langle g, h\rangle := \int_{\calA} g(\alpha) h(\alpha)\,d\mu(\alpha)$:
+\begin{itemize}
+\item \textbf{Electrons (charge transport at chemical potential $\mu_0$, temperature $T_0$):} $\alpha=(s,\bk)$ labels band/spin $s$ and wavevector $\bk\in\mathrm{BZ}$, with linearized occupation $\delta f_\alpha(\bx) = (-\partial_\varepsilon f_0(\varepsilon_\alpha))\,e\,f(\bx,\alpha)$ (so $f$ carries units of electrochemical potential, unit drop $\Delta V = 1$), positive measure $d\mu(\alpha) = e^2(-\partial_\varepsilon f_0(\varepsilon_\alpha))\,(2\pi)^{-d} d^d k$, group velocity $\bv_\alpha = \hbar^{-1}\nabla_{\bk}\varepsilon_\alpha$, charge current $\bj(\bx)=\langle \bv, f(\bx)\rangle$, and electrical conductance $G = I/\Delta V$.
+\item \textbf{Phonons (thermal transport at temperature $T_0$, $\bB=\bm{0}$):} $\alpha=(s,\bq)$ labels branch $s$ and wavevector $\bq\in\mathrm{BZ}$, with linearized occupation $\delta n_\alpha(\bx) = \frac{\hbar\omega_\alpha}{k_B T_0^2} n_0(\omega_\alpha)(n_0(\omega_\alpha)+1)\,f(\bx,\alpha)$ (units of local temperature shift, unit drop $\Delta T = 1$), modal heat-capacity measure $d\mu(\alpha) = c_\alpha\,(2\pi)^{-d} d^d q$ with $c_\alpha = (\hbar\omega_\alpha)^2(k_B T_0^2)^{-1} n_0(n_0+1)$, heat flux $\bj_Q(\bx)=\langle \bv, f(\bx)\rangle$, and thermal conductance $G_{\mathrm{th}} = \dot{Q}/\Delta T$. In these temperature-shift units, energy conservation is simply $\mathbf{1}\in\ker\calC_+$, identical to particle conservation for electrons.
+\end{itemize}
+For explicit isotropic benchmarks (2D circular and 3D spherical Fermi surfaces), we state exact dimensionless formulas in normalized units ($v_F = 1$, $\mu(\calA)=\langle 1,1\rangle = 1$, $\Delta V = 1$); physical conductances follow by $G_{\mathrm{phys}} = \mu(\calA) v_F\, G_{\mathrm{norm}}$ with mean free paths $\ell_m = v_F/\gamma_m$.
+
+\subsection{Standing Hypotheses (H1)--(H5)}
+\begin{description}
+\item[(H1) Domain and boundary partition.] $\Omega \subset \R^d$ ($d\in\{1,2,3\}$) is a bounded Lipschitz domain with outward unit normal $\bn(\bx)$ defined $\calH^{d-1}$-a.e.\ on $\partial\Omega = \Gamma_H \cup \Gamma_C \cup \Gamma_W$ (disjoint measurable pieces), $\Gamma_c := \Gamma_H \cup \Gamma_C$, and $\calH^{d-1}(\Gamma_H),\calH^{d-1}(\Gamma_C) > 0$. Unbounded zero-thickness barrier domains (the 2D slit $\R^2\setminus\{x=0,|y|\ge a\}$ and 3D circular orifice $\R^3\setminus\{z=0,r\ge a\}$) are exhausted by $\Omega_R := \Omega\cap B_R(0)$, decomposed into two Lipschitz half-balls $\Omega_R^\pm$ ($\pm x>0$ in 2D, $\pm z>0$ in 3D) sharing the open aperture $\Gamma_{\mathrm{ap}}$ (where traces of $f$ match continuously, so aperture flux integrals cancel identically upon summing~\eqref{eq:green} over $\Omega_R^+$ and $\Omega_R^-$), with distinct $0^\pm$ wall traces on the two barrier faces and contacts $\Gamma_H = \partial B_R\cap\{x<0\}$ (or $\{z<0\}$), $\Gamma_C = \partial B_R\cap\{x>0\}$ (or $\{z>0\}$); infinite-reservoir conductance bounds are stated for $\liminf/\limsup_{R\to\infty} G(\Omega_R)$.
+\item[(H2) Phase space and time-reversal involution.] $(\calA, d\mu)$ is a finite positive measure space ($\mu(\calA)<\infty$) with measurable velocity $\bv \in L^2(\calA,d\mu;\R^d)$ and a measure-preserving involution $\calT:\calA\to\calA$ ($\calT^2=\mathrm{id}$, $\calT_* d\mu = d\mu$) obeying $\bv(\calT\alpha) = -\bv(\alpha)$ a.e.\ (automatic for every time-reversal-symmetric equilibrium dispersion $\varepsilon(-\bk)=\varepsilon(\bk)$, even without spatial inversion). For $\bx\in\partial\Omega$, define outgoing/incoming hemispheres $\calH_\pm(\bx) := \{\alpha\in\calA : \pm v_n(\alpha) > 0\}$ where $v_n := \bv\cdot\bn(\bx)$. Define the local Sharvin conductance density $g_{\mathrm{Sh}}(\bx) := \int_{\calH_+(\bx)} v_n\,d\mu$ and contact Sharvin conductances $G_{\mathrm{Sh}}(\Gamma_H) := \int_{\Gamma_H} g_{\mathrm{Sh}}\,dS > 0$, $G_{\mathrm{Sh}}(\Gamma_C) := \int_{\Gamma_C} g_{\mathrm{Sh}}\,dS > 0$.
+\item[(H3) Linearized collision operator.] $\calC = \calC^* \ge 0$ is a densely defined (possibly unbounded) self-adjoint positive-semidefinite operator on $\calH$ with operator domain $D(\calC)=D(\calC_+)\oplus D(\calC_-)$ and form domain $D(\calC^{1/2})=D(\calC_+^{1/2})\oplus D(\calC_-^{1/2})$, commuting with $\calT$ ($\calT\calC = \calC\calT$), splitting $\calH = \calH_+ \oplus \calH_-$ into $\calT$-even and $\calT$-odd subspaces with $\calC = \calC_+ \oplus \calC_-$, and obeying $\mathbf{1}\in\ker\calC_+$. Define the closed quadratic form $\Phi_{\calC_\pm}(h) := \|\calC_\pm^{1/2} h\|^2$ for $h\in D(\calC_\pm^{1/2})$ ($+\infty$ otherwise) and its Fenchel--Legendre conjugate
+\begin{equation}
+\label{eq:fenchel}
+\Phi_{\calC_\pm}^*(g) \;:=\; \sup_{h\in D(\calC_\pm^{1/2})}\Big\{2\langle g, h\rangle - \Phi_{\calC_\pm}(h)\Big\} \;=\; \begin{cases} \|\calC_\pm^{-1/2} g\|^2, & g\in\Ran(\calC_\pm^{1/2}),\\ +\infty, & g\notin\Ran(\calC_\pm^{1/2}),\end{cases}
+\end{equation}
+where $\calC_\pm^{-1/2} g$ denotes the unique element $z\in(\ker\calC_\pm)^\perp$ obeying $\calC_\pm^{1/2} z = g$. Whenever $\Ran(\calC_\pm)$ is closed in $\calH_\pm$, we have $\Ran(\calC_\pm^{1/2}) = \Ran(\calC_\pm) = (\ker\calC_\pm)^\perp$ and $\Phi_{\calC_\pm}^*(g) = \langle g, \calC_\pm^{-1} g\rangle$ on $\Ran(\calC_\pm)$~\cite{Kato1976}. No spectral-gap or closed-range assumption, no relaxation-time approximation, no off-diagonal sign condition, and no $L^\infty$ maximum principle are assumed. All theorems below apply to every steady kinetic solution $f\in H_{\mathrm{tr}}(\Omega\times\calA)\cap L^2(\Omega;D(\calC))$ (and $f\in\calD(\calL_B)$ when $\bB\neq\bm{0}$); existence of such a solution is an explicit hypothesis whenever $\calC$ lacks a spectral gap.
+\item[(H4) Contacts and partial-specularity walls.] On $\Gamma_c$, incoming states ($\alpha\in\calH_-(\bx)$) obey $f(\bx,\alpha) = g_{\mathrm{in}}(\bx)$, with $g_{\mathrm{in}} \equiv +1/2$ on $\Gamma_H$ and $g_{\mathrm{in}} \equiv -1/2$ on $\Gamma_C$. On walls $\Gamma_W$, let $p:\Gamma_W\to[0,1]$ be measurable. On any wall subset where $g_{\mathrm{Sh}}(\bx)=0$ (e.g.\ faces parallel to a layered-metal Fermi surface with $v_n\equiv 0$), $\calH_\pm(\bx)=\emptyset$ up to $\mu$-null sets,~\eqref{eq:wall-bc} is vacuous, and all wall integrals vanish identically (with convention $0/0=0$). On the partially specular subset $\Gamma_W^+ := \{\bx\in\Gamma_W : p(\bx) > 0,\; g_{\mathrm{Sh}}(\bx) > 0\}$, assume a measure-preserving involution $R_{\bn(\bx)}:\calA\to\calA$ swapping $\calH_+(\bx)\leftrightarrow\calH_-(\bx)$ with $v_n(R_{\bn}\alpha) = -v_n(\alpha)$ and $R_{\bn}\calT = \calT R_{\bn}$, so $S_{\bn} := \calT R_{\bn}$ is a measure-preserving involution on $\calH_+(\bx)$ preserving $v_n$. \emph{On purely diffuse segments ($p(\bx)=0$), no reflection symmetry is required:} assigning $R_{\bn} := \calT$ yields $S_{\bn}=\mathrm{id}$, $h_o\equiv 0$, and $(1\mp p)/(1\pm p) = 1$. The boundary condition for $\alpha\in\calH_+(\bx)$ (where $g_{\mathrm{Sh}}(\bx)>0$) is
+\begin{equation}
+\label{eq:wall-bc}
+f(\bx, R_{\bn}\alpha) = p(\bx) f(\bx,\alpha) + \big(1 - p(\bx)\big)\mu_W(\bx), \qquad \mu_W(\bx) := \frac{1}{g_{\mathrm{Sh}}(\bx)}\int_{\calH_+(\bx)} v_n f(\bx,\alpha)\,d\mu,
+\end{equation}
+which enforces zero normal flux $\bj\cdot\bn = 0$ on $\Gamma_W$.
+\item[(H5) Magnetic field and Lorentz operator.] For Theorems~\ref{thm:matthiessen} and~\ref{thm:magnetic}, $\bB:\Omega\to\R^3$ is bounded measurable; for a.e.\ $\bx\in\Omega$, the Lorentz operator $\calL_B(\bx) f := \frac{e}{\hbar}(\bv(\bk)\times\bB(\bx))\cdot\nabla_{\bk} f$ is skew-adjoint ($\calL_B(\bx)^* = -\calL_B(\bx)$) on its $\bx$-dependent natural domain $D(\calL_{B(\bx)})=D(\calL_{B(\bx),+})\oplus D(\calL_{B(\bx),-})\subset\calH$ with $\mathbf{1}\in D(\calL_{B(\bx)})$ and $\calL_{B(\bx)}\mathbf{1}=0$, and commutes with $\calT$. Define the measurable-fiber domain $\calD(\calL_B) := \{g\in L^2(\Omega\times\calA) : g(\bx,\cdot)\in D(\calL_{B(\bx)})\text{ a.e.\ and }\calL_B g\in L^2(\Omega\times\calA)\}$ and its even/odd subspaces $\calD(\calL_{B,\pm}) := \calD(\calL_B)\cap L^2(\Omega;\calH_\pm)$. Assume $\calC(\bB)=\calC(-\bB)$ satisfies {\rm (H3)} pointwise in $\bx$ (when $\calC$ depends on $\bB$, the bulk resistivity form $\rho_{\mathrm{bulk}}$ and resistance $R_{\mathrm{Ohm/Fourier}}$ in Theorem~\ref{thm:matthiessen} are evaluated using $\calC_-(\bB)$ with only $\calL_B$ omitted, reducing to the zero-field diffusive resistance whenever $\calC$ is $\bB$-independent).
+\end{description}
+Solutions and trial fields lie in the kinetic trace space $H_{\mathrm{tr}}(\Omega\times\calA) := \{g\in L^2(\Omega\times\calA) : \bv\cdot\nabla g\in L^2(\Omega\times\calA),\; g|_{\partial\Omega}\in L^2(\partial\Omega\times\calA; |v_n|\,dS\,d\mu)\}$, on which Green's divergence identity
+\begin{equation}
+\label{eq:green}
+\int_\Omega \big(\langle g, \bv\cdot\nabla h\rangle + \langle \bv\cdot\nabla g, h\rangle\big)\,dV = \int_{\partial\Omega} \langle v_n, g h\rangle\,dS
+\end{equation}
+holds identically~\cite{Bardos1970,DautrayLions1993}.
+
+\section{Main Theorems and Complete Proofs}
+\label{sec:theorems}
+
+\subsection{Theorem 1: Complementary Parity Variational Laws at Zero Magnetic Field}
+
+\begin{theorem}[Complementary Even/Odd Parity Variational Laws]
+\label{thm:complementary}
+Assume {\rm (H1)--(H4)} with $\bB=\bm{0}$, and let $f = f^+ + f^- \in H_{\mathrm{tr}}(\Omega\times\calA)\cap L^2(\Omega;D(\calC))$ solve $\bv\cdot\nabla f + \calC f = 0$ in $\Omega$ with boundary conditions {\rm (H4)} and conductance $G := -\int_{\Gamma_c} g_{\mathrm{in}}(\bj\cdot\bn)\,dS$. On $\calH_+(\bx)$ ($\bx\in\Gamma_W$), decompose any function $h = h_e + h_o$ into its $S_{\bn}$-even and $S_{\bn}$-odd parts, and set $\mu_W[u^+](\bx) := g_{\mathrm{Sh}}(\bx)^{-1}\int_{\calH_+(\bx)} v_n u^+_e\,d\mu$.
+\begin{enumerate}
+\item \emph{(Primal upper bound on $G$.)} Let $\calU_+$ be the set of even trial fields $u^+\in H_{\mathrm{tr}}(\Omega\times\calA)\cap L^2(\Omega;\calH_+\cap D(\calC_+^{1/2}))$ satisfying $\bv\cdot\nabla u^+ \in \Ran(\calC_-^{1/2})$ a.e.\ in $\Omega$ with $\Phi_{\calC_-}^*(\bv\cdot\nabla u^+)\in L^1(\Omega)$ and $u^+_o = 0$ on $\{p=1\}\subset\Gamma_W$. With convention $\frac{1+p}{1-p}\cdot 0^2 = 0$ on $\{p=1\}$ (and $\calJ_{\mathrm{even}}[u^+]=+\infty$ outside $\calU_+$), every $u^+\in\calU_+$ obeys
+\begin{align}
+\label{eq:J-even}
+G \;\le\; \calJ_{\mathrm{even}}[u^+] &:= \int_\Omega \Big(\Phi_{\calC_+}(u^+) + \Phi_{\calC_-}^*(\bv\cdot\nabla u^+)\Big)\,dV \nonumber\\
+&\quad + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n (u^+ - g_{\mathrm{in}})^2\,d\mu\,dS \nonumber\\
+&\quad + 2\int_{\Gamma_W}\!\int_{\calH_+} v_n \left[\frac{1-p}{1+p}\big(u^+_e - \mu_W[u^+]\big)^2 + \frac{1+p}{1-p}(u^+_o)^2\right]d\mu\,dS,
+\end{align}
+with equality attained at $u^+ = f^+$.
+\item \emph{(Dual lower bound on $G$ / upper bound on $R=1/G$.)} Let $\calU_-$ be the set of odd trial fields $u^-\in H_{\mathrm{tr}}(\Omega\times\calA)\cap L^2(\Omega;\calH_-\cap D(\calC_-^{1/2}))$ satisfying $\bv\cdot\nabla u^- \in \Ran(\calC_+^{1/2})$ a.e.\ in $\Omega$ with $\Phi_{\calC_+}^*(\bv\cdot\nabla u^-)\in L^1(\Omega)$ (in particular $\bv\cdot\nabla u^-\perp\ker\calC_+$, so $\nabla\cdot\bj[u^-]=0$), $\int_{\calH_+} v_n u^-_e\,d\mu = 0$ on $\Gamma_W$ (i.e.\ $\bj[u^-]\cdot\bn = 0$), and $u^-_e = 0$ on $\{p=1\}\subset\Gamma_W$. Defining $I[u^-] := -2\int_{\Gamma_c}\!\int_{\calH_+} v_n g_{\mathrm{in}} u^-\,d\mu\,dS$ and
+\begin{align}
+\label{eq:D-odd}
+\calD_{\mathrm{odd}}[u^-] &:= \int_\Omega \Big(\Phi_{\calC_-}(u^-) + \Phi_{\calC_+}^*(\bv\cdot\nabla u^-)\Big)\,dV \nonumber\\
+&\quad + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n (u^-)^2\,d\mu\,dS + 2\int_{\Gamma_W}\!\int_{\calH_+} v_n \left[\frac{1+p}{1-p}(u^-_e)^2 + \frac{1-p}{1+p}(u^-_o)^2\right]d\mu\,dS,
+\end{align}
+every $u^-\in\calU_-$ obeys $G \ge 2 I[u^-] - \calD_{\mathrm{odd}}[u^-]$ (with equality at $u^- = f^-$) and, whenever $\calD_{\mathrm{odd}}[u^-]>0$,
+\begin{equation}
+\label{eq:dual-rayleigh}
+G \;\ge\; \frac{I[u^-]^2}{\calD_{\mathrm{odd}}[u^-]} \qquad\Longleftrightarrow\qquad R = \frac{1}{G} \;\le\; \frac{\calD_{\mathrm{odd}}[u^-]}{I[u^-]^2},
+\end{equation}
+with equality attained at $u^- = \lambda f^-$ ($\lambda \neq 0$) whenever $G > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We proceed in five numbered steps.
+
+\textbf{Step 1.1 (Parity split of the PDE).} Because $\calT\calC = \calC\calT$ and $\calT(\bv\cdot\nabla) = -(\bv\cdot\nabla)\calT$, projecting $\bv\cdot\nabla(f^+ + f^-) + \calC_+ f^+ + \calC_- f^- = 0$ onto $\calH_+$ and $\calH_-$ gives
+\begin{equation}
+\label{eq:parity-pde}
+\bv\cdot\nabla f^- + \calC_+ f^+ = 0, \qquad \bv\cdot\nabla f^+ + \calC_- f^- = 0 \qquad \text{a.e.\ in } \Omega.
+\end{equation}
+
+\textbf{Step 1.2 (Parity split of boundary conditions).} For $\alpha\in\calH_+(\bx)$, $\calT\alpha\in\calH_-(\bx)$ satisfies $f(\calT\alpha)=f^+(\alpha)-f^-(\alpha)$ and $f(\alpha)=f^+(\alpha)+f^-(\alpha)$. On $\Gamma_c$, $f(\calT\alpha)=g_{\mathrm{in}}$ reads $f^+ - f^- = g_{\mathrm{in}}$ on $\calH_+$. On $\Gamma_W$, using $R_{\bn}=\calT S_{\bn}$ gives $f(R_{\bn}\alpha) = f^+(S_{\bn}\alpha) - f^-(S_{\bn}\alpha) = (f^+_e - f^+_o) - (f^-_e - f^-_o)$. Equating this to $p(f^+_e+f^+_o+f^-_e+f^-_o) + (1-p)\mu_W$ in~\eqref{eq:wall-bc} and separating $S_{\bn}$-even and $S_{\bn}$-odd parts yields
+\begin{equation}
+\label{eq:wall-parity}
+(1 - p)(f^+_e - \mu_W) = (1 + p) f^-_e, \qquad (1 + p) f^+_o = (1 - p) f^-_o \qquad \text{on } \calH_+(\bx).
+\end{equation}
+Because $S_{\bn}$ preserves $v_n$ and flips $f^-_o$, $\int_{\calH_+} v_n f^-_o\,d\mu = 0$; hence $\bj\cdot\bn = 2\int_{\calH_+} v_n f^-_e\,d\mu = 0$ on $\Gamma_W$, which gives $\mu_W = \mu_W[f^+]$ for all $p\in[0,1]$ (since $\mu_W = g_{\mathrm{Sh}}^{-1}\int_{\calH_+} v_n(f^+ + f^-)\,d\mu$ and $\int_{\calH_+} v_n f^-\,d\mu = 0$).
+
+\textbf{Step 1.3 (Exact dissipation identity).} Pairing $\bv\cdot\nabla f + \calC f = 0$ with $f$ over $\Omega$ and applying~\eqref{eq:green} yields $\int_\Omega(\Phi_{\calC_+}(f^+) + \Phi_{\calC_-}(f^-))\,dV + \frac{1}{2}\int_{\partial\Omega}\langle v_n, f^2\rangle\,dS = 0$. Since $v_n$ is $\calT$-odd, $\frac{1}{2}\langle v_n, f^2\rangle = 2\int_{\calH_+} v_n f^+ f^-\,d\mu$. On $\Gamma_c$, $f^+ = g_{\mathrm{in}} + f^-$ produces $-G + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n (f^-)^2\,d\mu\,dS$. On $\Gamma_W$, orthogonality of $S_{\bn}$-even/odd parts and $\int_{\calH_+} v_n \mu_W f^-_e\,d\mu = 0$ together with~\eqref{eq:wall-parity} give
+\begin{align}
+\label{eq:exact-dissipation}
+G &= \int_\Omega \big(\Phi_{\calC_+}(f^+) + \Phi_{\calC_-}(f^-)\big)\,dV + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n (f^-)^2\,d\mu\,dS \nonumber\\
+&\quad + 2\int_{\Gamma_W}\!\int_{\calH_+} v_n\left[\frac{1+p}{1-p}(f^-_e)^2 + \frac{1-p}{1+p}(f^-_o)^2\right]d\mu\,dS,
+\end{align}
+with the wall integrand equally expressible as $\frac{1-p}{1+p}(f^+_e - \mu_W)^2 + \frac{1+p}{1-p}(f^+_o)^2$.
+
+\textbf{Step 1.4 (Primal completion of squares).} For any $u^+\in\calU_+$ with $\calJ_{\mathrm{even}}[u^+]<\infty$ (otherwise $G\le+\infty$ is trivial), write $z^- := \calC_-^{-1/2}(\bv\cdot\nabla u^+) \in (\ker\calC_-)^\perp$ (so $\calC_-^{1/2} z^- = \bv\cdot\nabla u^+$ and $\|z^-\|^2 = \Phi_{\calC_-}^*(\bv\cdot\nabla u^+)$), and define the nonnegative quadratic remainder
+\begin{align*}
+Q_{\mathrm{even}}[u^+] &:= \int_\Omega\Big(\|\calC_+^{1/2}(u^+ - f^+)\|^2 + \|z^- + \calC_-^{1/2} f^-\|^2\Big)\,dV \\
+&\quad + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n\big((u^+ - g_{\mathrm{in}}) - f^-\big)^2\,d\mu\,dS \\
+&\quad + 2\int_{\Gamma_W\cap\{p<1\}}\!\int_{\calH_+} v_n\Bigg[\frac{1-p}{1+p}\Big((u^+_e - \mu_W[u^+]) - \frac{1+p}{1-p}f^-_e\Big)^2 \\
+&\qquad\qquad\qquad\qquad + \frac{1+p}{1-p}\Big(u^+_o - \frac{1-p}{1+p}f^-_o\Big)^2\Bigg]d\mu\,dS \ge 0.
+\end{align*}
+Expanding all squares: (i) the $u^+$-only terms equal $\calJ_{\mathrm{even}}[u^+]$ (on $\{p=1\}$, $u^+_o = f^-_e = 0$, so both the wall dissipation and wall cross terms vanish identically); (ii) the $f$-only terms equal $+G$ by~\eqref{eq:exact-dissipation}; (iii) by self-adjointness of $\calC_\pm^{1/2}$ and~\eqref{eq:parity-pde}, $\langle \calC_+^{1/2} u^+, \calC_+^{1/2} f^+\rangle = \langle u^+, \calC_+ f^+\rangle = -\langle u^+, \bv\cdot\nabla f^-\rangle$ and $\langle z^-, \calC_-^{1/2} f^-\rangle = \langle \calC_-^{1/2} z^-, f^-\rangle = \langle \bv\cdot\nabla u^+, f^-\rangle$ (without any closed-range assumption!), so the bulk cross terms equal $2\int_\Omega(\langle u^+,\bv\cdot\nabla f^-\rangle + \langle\bv\cdot\nabla u^+, f^-\rangle)\,dV = 4\int_{\partial\Omega}\!\int_{\calH_+} v_n u^+ f^-\,d\mu\,dS$ by~\eqref{eq:green}; (iv) the contact cross terms equal $-4\int_{\Gamma_c}\!\int_{\calH_+} v_n u^+ f^-\,d\mu\,dS - 2G$; (v) using $\int_{\calH_+} v_n \mu_W[u^+] f^-_e\,d\mu = 0$, the wall cross terms equal $-4\int_{\Gamma_W}\!\int_{\calH_+} v_n u^+ f^-\,d\mu\,dS$. All boundary cross terms cancel identically, leaving $0 \le Q_{\mathrm{even}}[u^+] = \calJ_{\mathrm{even}}[u^+] - G$. At $u^+ = f^+$, $\bv\cdot\nabla f^+ = -\calC_- f^- = \calC_-^{1/2}(-\calC_-^{1/2} f^-)\in\Ran(\calC_-^{1/2})$ gives $z^- = -\calC_-^{1/2} f^-$, so $Q_{\mathrm{even}}[f^+] = 0$ by~\eqref{eq:wall-parity}.
+
+\textbf{Step 1.5 (Dual completion of squares).} For any $u^-\in\calU_-$ with $\calD_{\mathrm{odd}}[u^-]<\infty$ (otherwise the lower bounds hold trivially), set $z^+ := \calC_+^{-1/2}(\bv\cdot\nabla u^-) \in (\ker\calC_+)^\perp$ and define
+\begin{align*}
+Q_{\mathrm{odd}}[u^-] &:= \int_\Omega\Big(\|\calC_-^{1/2}(u^- - f^-)\|^2 + \|z^+ + \calC_+^{1/2} f^+\|^2\Big)\,dV \\
+&\quad + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n\big(u^- - (f^+ - g_{\mathrm{in}})\big)^2\,d\mu\,dS \\
+&\quad + 2\int_{\Gamma_W\cap\{p<1\}}\!\int_{\calH_+} v_n\Bigg[\frac{1+p}{1-p}\Big(u^-_e - \frac{1-p}{1+p}(f^+_e-\mu_W)\Big)^2 \\
+&\qquad\qquad\qquad\qquad + \frac{1-p}{1+p}\Big(u^-_o - \frac{1+p}{1-p}f^+_o\Big)^2\Bigg]d\mu\,dS \ge 0.
+\end{align*}
+Expanding identically as in Step~1.4 (noting that on $\{p=1\}$, $u^-_e = f^+_o = 0$, so wall dissipation and wall cross terms vanish identically, while on $\{p<1\}$ we use $\int_{\calH_+} v_n u^-_e \mu_W\,d\mu = 0$ on $\Gamma_W$ and $f^+ - g_{\mathrm{in}} = f^-$ on $\Gamma_c$) gives $0 \le Q_{\mathrm{odd}}[u^-] = \calD_{\mathrm{odd}}[u^-] - 2 I[u^-] + G$, hence $G \ge 2 I[u^-] - \calD_{\mathrm{odd}}[u^-]$ (with equality at $u^- = f^-$). Optimizing over $u^- \mapsto \lambda u^-$ ($\lambda\in\R$) gives~\eqref{eq:dual-rayleigh}, with equality at $u^- = \lambda f^-$ ($\lambda\neq 0$) whenever $G > 0$.
+\end{proof}
+
+\begin{remark}[Translation-Invariant Infinite Channels and Bulk-Field Driving]
+\label{rem:channels}
+For an infinitely long, translation-invariant straight strip or cylindrical pipe $\Omega_\perp\times\R$ driven by a uniform longitudinal field $E_\parallel = 1$ (so $\bv_\perp\cdot\nabla_\perp f + \calC f = E_\parallel v_\parallel$ on cross-section $\Omega_\perp$, with boundary condition~\eqref{eq:wall-bc} on $\partial\Omega_\perp$ and conductance times length (current per unit driving field) $G_{\mathrm{ch}} := \int_{\Omega_\perp} \langle v_\parallel, f^-\rangle\,dA_\perp$), setting $f(x_\parallel,\bx_\perp,\alpha) = -E_\parallel x_\parallel + \tilde f(\bx_\perp,\alpha)$ and repeating Steps~1.1--1.5 verbatim on $\Omega_\perp$ (with no contact boundary $\Gamma_c$, $\bv\cdot\nabla u^+$ replaced by $\bv_\perp\cdot\nabla_\perp u^+ - E_\parallel v_\parallel$, and $I[u^-] = \int_{\Omega_\perp}\langle v_\parallel, u^-\rangle\,dA_\perp$) yields the identical complementary bounds $I[u^-]^2/\calD_{\mathrm{odd}}^{\mathrm{ch}}[u^-] \le G_{\mathrm{ch}} \le \calJ_{\mathrm{even}}^{\mathrm{ch}}[u^+]$ (and the analogous bulk-field version of Theorem~\ref{thm:magnetic} for $\bB=\bB(\bx_\perp)$). Moreover, at $\bB=\bm{0}$, because $\calD_{\mathrm{odd}}[u^-]$ is nondecreasing in $\calC_-$ at fixed $\calC_+$, adding any purely odd-parity resistive operator $\calC_{R,-}\ge 0$ ($\calC_{R,+}=0$) cannot increase $G = \sup_{u^-\in\calU_-} I[u^-]^2/\calD_{\mathrm{odd}}[u^-]$.
+\end{remark}
+
+\subsection{Theorem 2: Generalized 3D Matthiessen--Sharvin--Fourier Law and Corbino \texorpdfstring{$2\times$}{2x} Ceiling}
+
+\begin{theorem}[Unconditional Matthiessen--Sharvin--Fourier Law and Corbino Ceiling, All $\bB(\bx)$]
+\label{thm:matthiessen}
+Assume {\rm (H1)--(H5)} with an arbitrary bounded inhomogeneous magnetic field $\bB(\bx)$, and let $f\in H_{\mathrm{tr}}(\Omega\times\calA)\cap \calD(\calL_B)\cap L^2(\Omega;D(\calC))$ solve $(\bv\cdot\nabla + \calL_B + \calC) f = 0$ under {\rm (H4)} with $G(\bB) > 0$. Using $\calC_-(\bB)$ with $\calL_B$ omitted (identical to the zero-field operator whenever $\calC$ is $\bB$-independent), define the local bulk resistivity quadratic form by Legendre duality,
+\begin{equation}
+\label{eq:rho-bulk}
+\rho_{\mathrm{bulk}}(\bj) \;:=\; \sup_{\bm{a}\in\R^d}\Big\{2\bm{a}\cdot\bj - \Phi_{\calC_-}^*(\bm{a}\cdot\bv)\Big\} \;\in\; [0,+\infty],
+\end{equation}
+and the total terminal flux $I[\hat\bj] := -\int_{\Gamma_c} g_{\mathrm{in}}(\hat\bj\cdot\bn)\,dS$. On the subspace $V_\sigma := \{\bm{a}\in\R^d : \bm{a}\cdot\bv\in\Ran(\calC_-^{1/2})\}$, $\bm{a}\cdot\bsigma_{\mathrm{bulk}}\cdot\bm{a} := \Phi_{\calC_-}^*(\bm{a}\cdot\bv)$ defines the symmetric positive-semidefinite bulk conductivity tensor $\bsigma_{\mathrm{bulk}}$; thus $\rho_{\mathrm{bulk}}(\bj) = \bj\cdot\bsigma_{\mathrm{bulk}}^{-1}\cdot\bj$ whenever $V_\sigma=\R^d$ and $\det\bsigma_{\mathrm{bulk}}>0$, $\rho_{\mathrm{bulk}}(\bj) = \bj\cdot\bsigma_{\mathrm{bulk}}^{+}\cdot\bj$ on $\Ran(\bsigma_{\mathrm{bulk}})$ ($+\infty$ outside) when $\bsigma_{\mathrm{bulk}}$ is finite and singular (e.g.\ a layered metal with $v_z\equiv 0$), and $\rho_{\mathrm{bulk}}(\bj)\equiv 0$ in the pure momentum-conserving limit ($\calC_R=0$, $V_\sigma=\{\bm{0}\}$). Define the Robin and Dirichlet diffusive resistances (with convention $0/0:=0$ on any subset of $\Gamma_c$ where $g_{\mathrm{Sh}}(\bx)=0$)
+\begin{align*}
+R_{\mathrm{Robin}}(\Omega) &:= \inf_{\substack{\nabla\cdot\hat\bj=0,\;\hat\bj\cdot\bn|_{\Gamma_W}=0\\ I[\hat\bj]=1}} \left[\int_\Omega \rho_{\mathrm{bulk}}(\hat\bj)\,dV + \int_{\Gamma_c} \frac{(\hat\bj\cdot\bn)^2}{2 g_{\mathrm{Sh}}(\bx)}\,dS\right], \\
+R_{\mathrm{Ohm/Fourier}}(\Omega) &:= \inf_{\substack{\nabla\cdot\hat\bj=0,\;\hat\bj\cdot\bn|_{\Gamma_W}=0\\ I[\hat\bj]=1}} \int_\Omega \rho_{\mathrm{bulk}}(\hat\bj)\,dV.
+\end{align*}
+Then:
+\begin{enumerate}
+\item \emph{(Generalized 3D Matthiessen--Sharvin--Fourier law.)}
+\begin{equation}
+\label{eq:matthiessen}
+R(\Omega;\bB) = \frac{1}{G(\bB)} \;\ge\; R_{\mathrm{Robin}}(\Omega) \;\ge\; \frac{1}{2 G_{\mathrm{Sh}}(\Gamma_H)} + \frac{1}{2 G_{\mathrm{Sh}}(\Gamma_C)} + R_{\mathrm{Ohm/Fourier}}(\Omega).
+\end{equation}
+In particular, even at $\calC_R = 0$, $G(\Omega;\bB) \le 2 G_{\mathrm{Sh}}(\Gamma_H) G_{\mathrm{Sh}}(\Gamma_C)/(G_{\mathrm{Sh}}(\Gamma_H) + G_{\mathrm{Sh}}(\Gamma_C))$.
+\item \emph{(Universal Corbino $2\times$ superballistic ceiling.)} For any 2D Corbino annulus $\{r_1 < r < r_2\}$ (or 3D spherical shell) with inner contact $\Gamma_H = \{r=r_1\}$ and outer contact $\Gamma_C = \{r=r_2\}$, every collision operator $\calC\ge 0$, dispersion, and inhomogeneous field $\bB(\bx)$ satisfies
+\begin{equation}
+\label{eq:corbino-2x}
+G_{\mathrm{Corbino}}(\bB) \;\le\; \frac{2 G_{\mathrm{Sh}}(\Gamma_H)}{1 + G_{\mathrm{Sh}}(\Gamma_H)/G_{\mathrm{Sh}}(\Gamma_C)} \;\xrightarrow{r_2/r_1\to\infty}\; 2 G_{\mathrm{Sh}}(\Gamma_H).
+\end{equation}
+\item \emph{(Sharpness.)} Equality in~\eqref{eq:matthiessen} holds identically: (i) in single-speed ($|\bv|\equiv v_F$) $d=1$ transport whenever $v$ is an eigenvector of $\calC_-$ (in particular, any single-channel two-point $d=1$ wire for every $\calC_R\ge 0$), and in multi-speed $d=1$ transport at $\calC=0$; (ii) at $\bB=\bm{0}$ (or whenever $\calL_B\sgn(v_\parallel)=0$) in any 2D/3D specular ($p=1$) straight prism $\Omega=\Omega_\perp\times(0,L)$ with endcap contacts $\Gamma_H=\Omega_\perp\times\{0\}$, $\Gamma_C=\Omega_\perp\times\{L\}$, lateral wall $\Gamma_W=\partial\Omega_\perp\times(0,L)$, and $\calC=0$, assuming $R_{\bn}$ preserves the longitudinal velocity sign on $\Gamma_W$; and (iii) asymptotically in the zero-field diffusive limit $\calC_\lambda = \lambda\calC$ ($\lambda\to\infty$), $R_\lambda(\Omega;\bm{0})/R_{\mathrm{Ohm/Fourier}}^{(\lambda)}(\Omega) \to 1$, whenever $R_{\mathrm{Ohm/Fourier}}(\Omega) > 0$ (automatic whenever $\operatorname{dist}(\Gamma_H,\Gamma_C) > 0$, or in $d=1$), $\ker\calC_+ = \mathrm{span}\{\mathbf{1}\}$ (unique even invariant), $\bsigma_{\mathrm{bulk}} > 0$ with $h_i \in D(\calC_-)$ solving $\calC_- h_i = v_i$, $v_k h_i \in L^2(\calA)$, and $P_{\mathbf{1}^\perp}(v_k h_i)\in\Ran(\calC_+^{1/2})$ ($1\le i,k\le d$), and the infimum defining $R_{\mathrm{Ohm/Fourier}}(\Omega)$ is approached by $H^1(\Omega)$ divergence-free fluxes $\hat\bj$ obeying $\hat\bj\cdot\bn|_{\Gamma_W}=0$ and $I[\hat\bj]=1$ for which $u^-(\bx,\alpha):=(\bsigma_{\mathrm{bulk}}^{-1}\hat\bj(\bx))\cdot\bm{h}(\alpha)$ has finite wall dissipation $\int_{\Gamma_W}\!\int_{\calH_+} v_n \frac{1+p}{1-p}(u^-_e)^2\,d\mu\,dS < \infty$ (automatic whenever $p(\bx)\le 1-\delta < 1$ a.e.\ on $\Gamma_W$, or $u^-_e = 0$ a.e.\ on $\{p > 1-\delta\}$ for some $\delta>0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 2.1.} Pairing $(\bv\cdot\nabla + \calL_B + \calC) f = 0$ with $f$ over $\Omega$, skew-adjointness $\calL_B^* = -\calL_B$ gives $\langle f(\bx), \calL_B(\bx) f(\bx)\rangle \equiv 0$ pointwise, so~\eqref{eq:exact-dissipation} holds verbatim for every $\bB(\bx)$.
+
+\textbf{Step 2.2.} Dropping the nonnegative $\Phi_{\calC_+}$ bulk and wall integrals in~\eqref{eq:exact-dissipation} leaves
+\[
+G(\bB) \;\ge\; \int_\Omega \Phi_{\calC_-}(f^-)\,dV + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n (f^-)^2\,d\mu\,dS.
+\]
+
+\textbf{Step 2.3.} For every $\bm{a}\in\R^d$, the definition~\eqref{eq:fenchel} of $\Phi_{\calC_-}^*$ implies $2\bm{a}\cdot\bj - \Phi_{\calC_-}^*(\bm{a}\cdot\bv) = 2\langle\bm{a}\cdot\bv, f^-\rangle - \Phi_{\calC_-}^*(\bm{a}\cdot\bv) \le \Phi_{\calC_-}(f^-)$ a.e.\ in $\Omega$. Taking the supremum over $\bm{a}\in\R^d$ gives $\Phi_{\calC_-}(f^-) \ge \rho_{\mathrm{bulk}}(\bj)$ unconditionally (including singular $\bsigma_{\mathrm{bulk}}$ and $\calC_R=0$).
+
+\textbf{Step 2.4.} On $\Gamma_c$, $\bj\cdot\bn = 2\int_{\calH_+} v_n f^-\,d\mu$; hemisphere Cauchy--Schwarz with weight $v_n d\mu > 0$ gives $(\bj\cdot\bn)^2 \le 4 g_{\mathrm{Sh}}(\bx)\int_{\calH_+} v_n (f^-)^2\,d\mu$, so $2\int_{\calH_+} v_n (f^-)^2\,d\mu \ge (\bj\cdot\bn)^2/(2 g_{\mathrm{Sh}}(\bx))$.
+
+\textbf{Step 2.5.} Integrating $(\bv\cdot\nabla + \calL_B + \calC) f = 0$ against $\mathbf{1}\in\ker\calC_+$ (with $\calL_B\mathbf{1}=0$) gives $\nabla\cdot\bj=0$ in $\Omega$. Setting $\hat\bj := \bj/G(\bB)$ ($I[\hat\bj]=1$, $\hat\bj\cdot\bn|_{\Gamma_W}=0$) and dividing Step~2.2 by $G(\bB)^2$ yields $R(\Omega;\bB) \ge R_{\mathrm{Robin}}(\Omega)$. Applying Cauchy--Schwarz separately on $\Gamma_H$ and $\Gamma_C$ gives $\int_{\Gamma_H} (\hat\bj\cdot\bn)^2/(2g_{\mathrm{Sh}})\,dS \ge (2 G_{\mathrm{Sh}}(\Gamma_H))^{-1}$ and similarly on $\Gamma_C$, establishing~\eqref{eq:matthiessen}. Substituting $G_{\mathrm{Sh}}(\Gamma_H)/G_{\mathrm{Sh}}(\Gamma_C) = (r_1/r_2)^{d-1}$ yields~\eqref{eq:corbino-2x}.
+
+For Part~3: (i) In single-speed $d=1$ transport with $\calC_- v = \gamma_R v$, the exact odd part $f^-(x,\alpha) = c\,\sgn(v)$ is spatially constant and proportional to $v$, saturating both Steps~2.3 and~2.4 (and at $\calC=0$, $f^- = \frac{1}{2}\sgn(v)$ saturates Step~2.4 even for multi-speed $d=1$). (ii) In a specular prism with endcap contacts at $\calC=0$ and $\bB=\bm{0}$ (or $\calL_B\sgn(v_\parallel)=0$) where $R_{\bn}$ preserves $\sgn(v_\parallel)$, every trajectory from $\Gamma_H$ reaches $\Gamma_C$ without returning, so $f(\bx,\alpha)=\frac{1}{2}\sgn(v_\parallel)$ solves $(\bv\cdot\nabla+\calL_B)f=0$ and $f^-$ is constant on $\calH_+(\Gamma_H)$ and $\calH_+(\Gamma_C)$, giving exact equality in~\eqref{eq:matthiessen}. (iii) For the diffusive limit $\calC_\lambda = \lambda\calC$ at $\bB=\bm{0}$, since $R_{\mathrm{Ohm/Fourier}}^{(1)}(\Omega) > 0$ we have $R_{\mathrm{Ohm/Fourier}}^{(\lambda)}(\Omega) = \lambda R_{\mathrm{Ohm/Fourier}}^{(1)}(\Omega) > 0$. Given any $\hat\bj\in H^1(\Omega;\R^d)$ with $\nabla\cdot\hat\bj=0$, $\hat\bj\cdot\bn|_{\Gamma_W}=0$, and $I[\hat\bj]=1$, set $\bm{w}:=\bsigma_{\mathrm{bulk}}^{-1}\hat\bj$ and $u^-(\bx,\alpha):=\bm{w}(\bx)\cdot\bm{h}(\alpha)$. Then $\langle\mathbf{1},\bv\cdot\nabla u^-\rangle = \nabla\cdot(\bsigma_{\mathrm{bulk}}\bm{w}) = \nabla\cdot\hat\bj = 0$, so $\bv\cdot\nabla u^- = \sum_{i,k}(\partial_k w_i)P_{\mathbf{1}^\perp}(v_k h_i)\in\Ran(\calC_+^{1/2})$ (using $\ker\calC_+=\mathrm{span}\{\mathbf{1}\}$), $\bj[u^-]=\hat\bj$ obeys $\int_{\calH_+} v_n u^-_e\,d\mu = \frac{1}{2}\hat\bj\cdot\bn = 0$ on $\Gamma_W$, $I[u^-]=I[\hat\bj]=1$, and $u^-\in\calU_-$ with finite boundary dissipation $C_{\mathrm{bnd}}[\hat\bj] < \infty$ by hypothesis. Inserting $u^-$ into Theorem~\ref{thm:complementary}(2) gives
+\[
+1 \;\le\; \frac{R_\lambda(\Omega;\bm{0})}{R_{\mathrm{Ohm/Fourier}}^{(\lambda)}(\Omega)} \;\le\; \frac{\calD_{\mathrm{odd}}^{(\lambda)}[u^-]}{\lambda R_{\mathrm{Ohm/Fourier}}^{(1)}(\Omega)} \;=\; \frac{\int_\Omega \hat\bj\cdot\bsigma_{\mathrm{bulk}}^{-1}\cdot\hat\bj\,dV}{R_{\mathrm{Ohm/Fourier}}^{(1)}(\Omega)} + \frac{C_{\mathrm{bnd}}[\hat\bj]}{\lambda} + \frac{C_{\mathrm{visc}}[\hat\bj]}{\lambda^2},
+\]
+where $C_{\mathrm{bnd}}[\hat\bj]$ and $C_{\mathrm{visc}}[\hat\bj]$ are finite constants independent of $\lambda$. Letting $\lambda\to\infty$ and then taking the infimum over admissible $\hat\bj\in H^1(\Omega;\R^d)$ proves $\lim_{\lambda\to\infty} R_\lambda(\Omega;\bm{0})/R_{\mathrm{Ohm/Fourier}}^{(\lambda)}(\Omega) = 1$.
+\end{proof}
+
+\begin{remark}
+In a 2D Corbino disk ($r_2 \gg r_1$), Stern \textit{et al.}~\cite{Stern2022} and Kumar \textit{et al.}~\cite{Kumar2022} showed that strong electron hydrodynamics eliminates the bulk Landauer--Sharvin potential drop, leaving only contact resistance, and Raichev~\cite{Raichev2022} derived an asymptotic half-space contact conductance $2\alpha G_{\mathrm{Sh}}(\Gamma_H)$ ($\alpha \approx 0.96$ in 2D) in the hydrodynamic limit. Theorem~\ref{thm:matthiessen} proves unconditionally that $2 G_{\mathrm{Sh}}(\Gamma_H)$ is the exact, geometry- and collision-model-independent universal ceiling for all $\bB(\bx)$, within $4\%$ of the hydrodynamic limit.
+\end{remark}
+
+\subsection{Theorem 3: Superballistic Constrictions, Exact 2D Slit and 3D Sampson Ceilings, and Knudsen Closure}
+
+\begin{theorem}[Superballistic Constriction Laws, Slit/Orifice Ceilings, and Knudsen Closure]
+\label{thm:superballistic}
+Assume {\rm (H1)--(H4)} with $\bB=\bm{0}$, decompose $\calC = \calC_N + \calC_R$ with $\calC_R \ge 0$, and let $\bk\in L^2(\calA,d\mu;\R^d)\cap D(\calC_R^{1/2})$ be a $\calT$-odd crystal momentum satisfying $\calC_N \bk = \bm{0}$ and $v_i k_j \in L^2(\calA,d\mu)$ for all $1\le i,j\le d$, with symmetric positive-definite $\calM_{ij}:=\langle v_i k_j\rangle$ (for phonons in the temperature-shift units of Section~\ref{sec:setup}, replace $\bk$ by the exact normal-collision crystal-momentum nullmode $\tilde\bq_\alpha := \bq_\alpha/\omega_\alpha$, which satisfies $\hbar\omega_1\tilde\bq_1 + \hbar\omega_2\tilde\bq_2 - \hbar\omega_3\tilde\bq_3 = \hbar(\bq_1+\bq_2-\bq_3)=\bm{0}$ on every normal triad and remains uniformly bounded as $\bq\to\bm{0}$ for linear acoustic branches $\liminf_{\bq\to\bm{0}} \omega_\alpha/|\bq| > 0$; quadratic 2D flexural ZA branches $\omega\propto|\bq|^2$ diverge as $|\bq|^{-1}$ and must satisfy $\tilde\bq\in L^2(\calA,d\mu;\R^d)\cap D(\calC_R^{1/2})$ separately).
+\begin{enumerate}
+\item \emph{(Exact non-RTA Stokes--Brinkman--Navier lower bound.)} Assume $\tau_{ij}:=P_{(\ker\calC_+)^\perp}(v_i k_j)\in\Ran(\calC_+^{1/2})$ for all $i,j$, and define the exact fourth-rank viscosity $\eta_{ijab}:=\langle\calC_+^{-1/2}\tau_{ij},\calC_+^{-1/2}\tau_{ab}\rangle$ (reducing to $\langle\tau_{ij},\calC_+^{-1}\tau_{ab}\rangle$ when $\Ran(\calC_+)$ is closed), Brinkman drag $(\bm{\Gamma}_R)_{ij} := \langle\calC_R^{1/2} k_i,\calC_R^{1/2} k_j\rangle$, wall friction $\bm{\beta}_W(\bx):=2\int_{\calH_+(\bx)} v_n(\bk_\parallel\otimes\bk_\parallel)\,d\mu$, and contact momentum-flux tensor $\bm{\beta}_c(\bx):=2\int_{\calH_+(\bx)} v_n(\bk\otimes\bk)\,d\mu$. Then for every velocity field $\bu\in H^1(\Omega;\R^d)$ with $\nabla\cdot(\calM\bu)=0$ in $\Omega$, $\langle \chi, v_i k_j\rangle \partial_i u_j = 0$ a.e.\ for every additional even invariant $\chi\in\ker\calC_+$ (automatic whenever $\ker\calC_+ = \mathrm{span}\{\mathbf{1}\}$), $(\calM\bu)\cdot\bn = 0$ and $\bu\cdot\bn = 0$ on $\Gamma_W$ (reducing to $\bu\cdot\bn=0$ whenever $\calM=\chi_p I$, and automatic under no-slip $\bu=\bm{0}$), assuming $R_{\bn}$ reflects $\bk$ across the tangent plane on $\Gamma_W^+$, and unit current flux $I[\calM\bu] := -\int_{\Gamma_c} g_{\mathrm{in}}((\calM\bu)\cdot\bn)\,dS = 1$,
+\begin{equation}
+\label{eq:stokes-lb}
+R(\Omega) \;\le\; \int_\Omega \Big(\eta_{ijab}(\partial_i u_j)(\partial_a u_b) + \bu\cdot\bm{\Gamma}_R\cdot\bu\Big)\,dV + \int_{\Gamma_W}\frac{1-p}{1+p}\,\bu_\parallel\cdot\bm{\beta}_W\cdot\bu_\parallel\,dS + \int_{\Gamma_c} \bu\cdot\bm{\beta}_c\cdot\bu\,dS.
+\end{equation}
+In a finite-width channel, the contact integral sits in series with $R_{\mathrm{Stokes}}$ (consistent with Theorem~\ref{thm:matthiessen}). In an infinite-reservoir 2D slit or 3D orifice exhausted by $\Omega_R = \Omega\cap B_R(0)$, $|\bu|=O(R^{-(d-1)})$ on $\partial B_R$ makes the contact integral vanish as $R\to\infty$, proving $\liminf_{R\to\infty} G(\Omega_R) \ge G_{\mathrm{Stokes}}$ at every Knudsen number and hence, for isotropic Fermi surfaces with $\calC_R = 0$ (using the effective quadrupole mean free path $\ell_{2,\mathrm{eff}} := v_F/\gamma_{2,\mathrm{eff}}$, where $\gamma_{2,\mathrm{eff}}^{-1} := \sup_{h\in\calH_2,\|h\|=1}\Phi_{\calC_+}^*(h)$), unconditional superballistic enhancement whenever $W/\ell_{2,\mathrm{eff}} > 16/\pi^2$ (2D slit) or $a/\ell_{2,\mathrm{eff}} > 9\pi/20$ (3D circular orifice).
+\item \emph{(Exact 2D strip, 3D pipe, 2D slit, and 3D Sampson orifice sandwiches.)} For an isotropic 2D circular or 3D spherical Fermi surface ($v_F=1$, $\mu(\calA)=1$) and arbitrary non-RTA $\calC = \calC_+\oplus\calC_-$, let $\calH_\ell\subset\calH$ denote the degree-$\ell$ angular harmonic subspace and define the exact coupled-harmonic rate constants
+\begin{equation}
+\label{eq:schur-rates}
+\gamma_{2,\mathrm{eff}}^{-1} := \sup_{h\in\calH_2,\|h\|=1}\Phi_{\calC_+}^*(h), \qquad
+\gamma_2^+ := \sup_{h\in\calH_2,\|h\|=1}\Phi_{\calC_+}(h), \qquad
+\gamma_{3,\mathrm{eff}}^{-1} := \sup_{h\in\calH_3,\|h\|=1}\Phi_{\calC_-}^*(h),
+\end{equation}
+assuming $\gamma_{2,\mathrm{eff}}, \gamma_2^+, \gamma_{3,\mathrm{eff}} \in (0,\infty)$, with corresponding effective mean free paths $\ell_{2,\mathrm{eff}} := v_F/\gamma_{2,\mathrm{eff}}$, $\ell_2^+ := v_F/\gamma_2^+$, and $\ell_{3,\mathrm{eff}} := v_F/\gamma_{3,\mathrm{eff}}$. By Cauchy--Schwarz, $\gamma_{2,\mathrm{eff}}\le\gamma_2^+$ (with $\gamma_{2,\mathrm{eff}} = \calC_{22} - \calC_{24}^2/\calC_{44}$ under two-mode $2$--$4$ coupling); whenever $\calH_2,\calH_3$ are invariant eigenspaces of $\calC$ (in particular, for every rotationally invariant isotropic $\calC$), $\gamma_{2,\mathrm{eff}} = \gamma_2^+ = \gamma_2$ and $\gamma_{3,\mathrm{eff}} = \gamma_3$ coincide. Assuming $\calC_-|_{\calH_1} = 0$ ($\calC_R=0$) for the lower bounds---whereas all four upper bounds remain valid under any purely odd-parity resistive addition $\calC_{R,-}\ge 0$ with $\calC_{R,+}=0$ since $\bv\cdot\nabla u^+\in\calH_3\perp\calH_1$---we have:
+\begin{itemize}
+\item[(i)] \emph{2D Poiseuille strip (width $W$, unit driving $E_x=1$, $p\in[0,1)$):}
+\begin{equation}
+\label{eq:2d-strip}
+\frac{\gamma_{2,\mathrm{eff}} W^3}{6} + \frac{3\pi}{16}\frac{1+p}{1-p} W^2 \;\le\; G_{\mathrm{strip}}^{\mathrm{2D}}(W) \;\le\; \frac{\gamma_2^+ W^3}{6} + \frac{32}{15\pi}\frac{1+p}{1-p} W^2 + \frac{W}{2\gamma_{3,\mathrm{eff}}}.
+\end{equation}
+\item[(ii)] \emph{3D circular pipe (radius $R$, unit driving $E_z=1$, $p\in[0,1)$):}
+\begin{equation}
+\label{eq:3d-pipe}
+\frac{5\pi}{24}\gamma_{2,\mathrm{eff}} R^4 + \frac{4\pi}{9}\frac{1+p}{1-p} R^3 \;\le\; G_{\mathrm{pipe}}^{\mathrm{3D}}(R) \;\le\; \frac{5\pi}{24}\gamma_2^+ R^4 + \frac{25\pi}{48}\frac{1+p}{1-p} R^3 + \frac{\pi R^2}{7\gamma_{3,\mathrm{eff}}}.
+\end{equation}
+\item[(iii)] \emph{2D zero-thickness slit (width $W=2a$, ALL $p(y)\in[0,1]$):} With $G_{\mathrm{Stokes,eff}}^{\mathrm{2D}}(W)=\frac{\pi}{16}\gamma_{2,\mathrm{eff}} W^2$, $G_{\mathrm{Stokes},+}^{\mathrm{2D}}(W)=\frac{\pi}{16}\gamma_2^+ W^2$, and $G_{\mathrm{bal}}^{\mathrm{2D}}(W)=\frac{W}{\pi}$, the exhausting reservoir conductances $G(\Omega_R)$ satisfy
+\begin{align}
+\label{eq:2d-slit}
+G_{\mathrm{Stokes,eff}}^{\mathrm{2D}}(W) &\;\le\; \liminf_{R\to\infty} G(\Omega_R) \;\le\; \limsup_{R\to\infty} G(\Omega_R) \nonumber\\
+&\;\le\; \inf_{L>0}\!\left[G_{\mathrm{Stokes},+}^{\mathrm{2D}}(W)\,\frac{e^{2L}-1-2L}{2L^2} + \frac{\pi}{4\gamma_{3,\mathrm{eff}} L}\right].
+\end{align}
+For all $W\sqrt{\gamma_2^+\gamma_{3,\mathrm{eff}}}\ge\sqrt{6}$, setting $L=\sqrt{6}/(W\sqrt{\gamma_2^+\gamma_{3,\mathrm{eff}}})\le 1$ yields the explicit ceiling $\limsup_{R\to\infty} G(\Omega_R) \le G_{\mathrm{Stokes},+}^{\mathrm{2D}}(W) + \frac{\pi^2}{2\sqrt{6}}\sqrt{\frac{\gamma_2^+}{\gamma_{3,\mathrm{eff}}}}\,G_{\mathrm{bal}}^{\mathrm{2D}}(W) + \frac{\pi}{5\gamma_{3,\mathrm{eff}}}$ (where $\frac{\pi^2}{2\sqrt{6}} \le 2.015$).
+\item[(iv)] \emph{3D zero-thickness Sampson circular orifice (radius $a$, ALL $p(\bx)\in[0,1]$):} With $G_{\mathrm{Sampson,eff}}^{\mathrm{3D}}(a)=\frac{5}{9}\gamma_{2,\mathrm{eff}} a^3$, $G_{\mathrm{Sampson},+}^{\mathrm{3D}}(a)=\frac{5}{9}\gamma_2^+ a^3$, and $G_{\mathrm{bal}}^{\mathrm{3D}}(a)=\frac{\pi}{4}a^2$, for \emph{all} $a,\gamma_{2,\mathrm{eff}},\gamma_2^+,\gamma_{3,\mathrm{eff}} > 0$ unconditionally,
+\begin{align}
+\label{eq:3d-orifice}
+G_{\mathrm{Sampson,eff}}^{\mathrm{3D}}(a) &\;\le\; \liminf_{R\to\infty} G(\Omega_R) \;\le\; \limsup_{R\to\infty} G(\Omega_R) \nonumber\\
+&\;\le\; G_{\mathrm{Sampson},+}^{\mathrm{3D}}(a) + \frac{32\sqrt{105}}{63\pi}\sqrt{\frac{\gamma_2^+}{\gamma_{3,\mathrm{eff}}}}\,G_{\mathrm{bal}}^{\mathrm{3D}}(a) + \frac{16 a}{21\gamma_{3,\mathrm{eff}}},
+\end{align}
+where $\frac{32\sqrt{105}}{63\pi} \le 1.657$. (When the infinite-reservoir limit exists, we write $G_{\mathrm{slit}}^{\mathrm{2D}}(W)$ and $G_{\mathrm{orifice}}^{\mathrm{3D}}(a)$.)
+\end{itemize}
+\item \emph{(Quasi-ballistic sandwich and two-sided Knudsen logarithmic closure.)} If $f_{\mathrm{bal}} = f_{\mathrm{bal}}^+ + f_{\mathrm{bal}}^- \in H_{\mathrm{tr}}(\Omega\times\calA)$ solves $\bv\cdot\nabla f_{\mathrm{bal}}=0$ on a bounded domain $\Omega$ under boundary conditions {\rm (H4)} with $G_{\mathrm{bal}}(\Omega)>0$, then for every $\calC=\calC_+\oplus\calC_-\ge 0$ admitting a solution $f\in H_{\mathrm{tr}}(\Omega\times\calA)\cap L^2(\Omega;D(\calC))$,
+\begin{equation}
+\label{eq:quasi-ballistic}
+\frac{G_{\mathrm{bal}}(\Omega)^2}{G_{\mathrm{bal}}(\Omega) + \int_\Omega \Phi_{\calC_-}(f_{\mathrm{bal}}^-)\,dV} \;\le\; G(\Omega) \;\le\; G_{\mathrm{bal}}(\Omega) + \int_\Omega \Phi_{\calC_+}(f_{\mathrm{bal}}^+)\,dV.
+\end{equation}
+Moreover, on the 2D circular-FS strip ($p\in[0,1)$):
+\begin{itemize}
+\item[(a)] If $\Phi_{\calC_-}(h)\le\gamma_-^{\max}\|h\|^2$ on $\calH_-$ (all odd harmonics $\ell\ge 1$), the $y$-independent $S_{\bn}$-odd dual trial $u^-(y,\theta)=c(\theta)$ yields for \emph{all} $W,\gamma_-^{\max}>0$ the non-asymptotic lower bound
+\begin{align}
+\label{eq:knudsen-log-lb}
+G_{\mathrm{strip}}^{\mathrm{2D}}(W) &\;\ge\; \frac{W^2}{\pi}\int_0^\pi \frac{\cos^2\theta\,d\theta}{W\gamma_-^{\max} + 2\frac{1-p}{1+p}\sin\theta} \nonumber\\
+&\;=\; \frac{1+p}{1-p}\frac{W^2}{\pi}\ln\!\left(\frac{1}{W\gamma_-^{\max}}\right) + O_p(W^2) \qquad (W\gamma_-^{\max}\to 0).
+\end{align}
+\item[(b)] If $\Phi_{\calC_+}(h)\le\gamma_+^{\max}\|h\|^2$ on $(\ker\calC_+)^\perp$ (all even harmonics $\ell\ge 2$) and $\Phi_{\calC_-}^*(h)\le(\gamma_-^{\min})^{-1}\|h\|^2$ on $\calH_-\cap\calH_1^\perp$ (all odd harmonics $\ell\ge 3$, i.e.\ $\calC_-\ge\gamma_-^{\min} P_{\calH_-\cap\calH_1^\perp}$ on $\calH_-$), the grazing-angle primal trial $u^+_\epsilon(y,\theta) = y[g_{0,\epsilon}(\theta) + A_\epsilon\sin(2\theta)]$ with $g_{0,\epsilon}(\theta):=\cos\theta\sgn(\sin\theta)/\max(|\sin\theta|,\epsilon)$ yields as $W\sqrt{\gamma_+^{\max}\gamma_-^{\min}}\to 0$ (at fixed $p\in[0,1)$) the matching logarithmic ceiling
+\begin{equation}
+\label{eq:knudsen-log}
+G_{\mathrm{strip}}^{\mathrm{2D}}(W) \;\le\; \frac{1+p}{1-p}\frac{W^2}{\pi}\ln\!\left(\frac{1}{W\sqrt{\gamma_+^{\max}\gamma_-^{\min}}}\right) + O\!\left(\frac{1+p}{1-p}W^2 + W^2\sqrt{\frac{\gamma_+^{\max}}{\gamma_-^{\min}}}\right),
+\end{equation}
+matching the exact leading Knudsen logarithmic coefficient $\frac{1+p}{1-p}\frac{W^2}{\pi}$ of~\eqref{eq:knudsen-log-lb} from both sides.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 3.1 (Proof of Part 1).} Insert $u^-(\bx,\alpha)=\bk(\alpha)\cdot\bu(\bx)$ into Theorem~\ref{thm:complementary}(2). Since $v_i k_j\in L^2(\calA)$, $\nabla\cdot(\calM\bu)=0$, and $\langle\chi,v_i k_j\rangle\partial_i u_j=0$ for all $\chi\in\ker\calC_+$, we have $\bv\cdot\nabla u^- = \tau_{ij}\partial_i u_j \in \Ran(\calC_+^{1/2})$. The bulk $\Phi_{\calC_-}$ term equals $\bu\cdot\bm{\Gamma}_R\cdot\bu$ (as $\calC_N\bk=\bm{0}$); the bulk $\Phi_{\calC_+}^*$ term equals $\eta_{ijab}(\partial_i u_j)(\partial_a u_b)$; on $\Gamma_W^+=\{p>0\}$, $\bu\cdot\bn=0$ and tangent-plane reflection of $\bk$ by $R_{\bn}$ force $u^-_e\equiv 0$ (eliminating any $p\to 1$ singularity) and $u^-_o=\bk_\parallel\cdot\bu_\parallel$, while on $\{p=0\}$, {\rm (H4)} sets $S_{\bn}=\mathrm{id}$ so $u^-_e=\bk_\parallel\cdot\bu_\parallel$ and $u^-_o=0$ with $(1+p)/(1-p)=1$, yielding in both cases the identical wall integrand $\frac{1-p}{1+p}\bu_\parallel\cdot\bm{\beta}_W\cdot\bu_\parallel$; and the contact term gives $\bu\cdot\bm{\beta}_c\cdot\bu$, while $I[u^-] = -2\int_{\Gamma_c}\!\int_{\calH_+} v_n g_{\mathrm{in}}(\bk\cdot\bu)\,d\mu\,dS = -\int_{\Gamma_c} g_{\mathrm{in}}((\calM\bu)\cdot\bn)\,dS = I[\calM\bu] = 1$, proving~\eqref{eq:stokes-lb}. Exhausting the 2D slit or 3D orifice by the two-half-ball Lipschitz decomposition $\Omega_R^\pm$ of {\rm (H1)} with the exact Hasimoto~\cite{Hasimoto1958} or Sampson~\cite{Sampson1891} Stokes velocity (which lies in $H^1(\Omega_R;\R^d)$ despite the $|\nabla\bu|\sim\rho^{-1/2}$ rim singularity) sends the contact integral $O(R^{-(d-1)})\to 0$, proving $\liminf_{R\to\infty} G(\Omega_R) \ge G_{\mathrm{Stokes}}$.
+
+\textbf{Step 3.2 (2D strip and 3D pipe).} On the 2D strip $y\in[-W/2,W/2]$ with $E_x=1$, inserting $u^-=[A(W^2/4-y^2)+c]\cos\theta$ into $\calD_{\mathrm{odd}}$ gives $I=\frac{1}{2}(A W^3/6+cW)$, $v_y\partial_y u^- = -Ay\sin(2\theta)\in\calH_2$ with bulk $\Phi_{\calC_+}^*$ bounded by $\frac{A^2 W^3}{24\gamma_{2,\mathrm{eff}}}$, and two-wall $\frac{4}{3\pi}\frac{1-p}{1+p}c^2$; optimizing $(A,c)$ gives the left-hand side of~\eqref{eq:2d-strip}. Inserting $u^+=2y\sin(2\theta)\in\calH_2$ into $\calJ_{\mathrm{even}}$ gives $v_y\partial_y u^+ - v_x = -\cos(3\theta)\in\calH_3\perp\calH_1$, bulk $\Phi_{\calC_+}(u^+)+\Phi_{\calC_-}^*(-\cos 3\theta)\le \frac{\gamma_2^+ W^3}{6}+\frac{W}{2\gamma_{3,\mathrm{eff}}}$, and two-wall $\frac{32}{15\pi}\frac{1+p}{1-p}W^2$, proving~\eqref{eq:2d-strip}. On the 3D pipe $\{r\le R\}$ with $E_z=1$, inserting $u^-=[A(R^2-r^2)+c]v_z$ gives $I=\frac{\pi}{6}A R^4+\frac{\pi}{3}c R^2$, bulk $\le \frac{2\pi}{15\gamma_{2,\mathrm{eff}}}A^2 R^4$, and wall $\frac{\pi R}{4}\frac{1-p}{1+p}c^2$; optimizing $(A,c)$ gives the lower bound in~\eqref{eq:3d-pipe}. Inserting $u^+=\frac{5}{2}r v_r v_z\in\calH_2$ gives $\bv_\perp\cdot\nabla_\perp u^+ - v_z = -P_3(v_z)\in\calH_3$ ($\langle P_3^2\rangle = 1/7$), bulk $\le \frac{5\pi}{24}\gamma_2^+ R^4 + \frac{\pi R^2}{7\gamma_{3,\mathrm{eff}}}$, and wall $\frac{25\pi}{48}\frac{1+p}{1-p}R^3$, proving~\eqref{eq:3d-pipe}.
+
+\textbf{Step 3.3 (Exact 2D slit ceiling via averaged Hasimoto stress).} For any slit half-width $u\ge a$, the Hasimoto~\cite{Hasimoto1958,Guo2017} Stokes flow ($\Delta P=1$, $z=x+iy$, $s_u(z):=\sqrt{z^2+u^2}$) has pressure $P_u(z)=-\frac{1}{2}\operatorname{Re}(z/s_u(z))$ and complex deviatoric stress $S_u(z)=(\sigma_{xx}-\sigma_{yy})+2i\sigma_{xy}=-u^2 x/\overline{s_u(z)}^3$, which \emph{vanishes identically on the entire barrier $\{x=0,|y|\ge a\}$}. Setting $u^+ = P - \operatorname{Re}(S e^{-2i\theta})$ makes $u^+ - P\in\calH_2$ and $\bv\cdot\nabla u^+ = -\operatorname{Re}((\partial_{\bar z} S)e^{-3i\theta})\in\calH_3\perp\calH_1$ whenever $2\partial_{\bar z} P = \partial_z S$, with pointwise bounds $\Phi_{\calC_+}(u^+) \le \frac{\gamma_2^+}{2}|S|^2$ and $\Phi_{\calC_-}^*(\bv\cdot\nabla u^+) \le \frac{1}{2\gamma_{3,\mathrm{eff}}}|\partial_{\bar z} S|^2$. Averaging over $u\in[a,b]$ ($b=a e^L$, $L>0$) with normalized weight $w(u)=(Lu)^{-1}$ yields
+\[
+P_L(z) = \frac{1}{L}\int_a^b P_u(z)\frac{du}{u}, \qquad S_L(z) = \frac{x}{L}\Big(\overline{s_b(z)}^{-1} - \overline{s_a(z)}^{-1}\Big),
+\]
+which is $C^\infty$ in $\Omega_a$, satisfies $2\partial_{\bar z}P_L=\partial_z S_L$, tends to $\pm 1/2$ as $x\to\mp\infty$, and obeys $S_L(0^\pm,y)\equiv 0$ on $\Gamma_W$---making the wall integral in $\calJ_{\mathrm{even}}$ \emph{identically zero for every wall specularity $p(y)\in[0,1]$}! Taking the 1D Fourier transform in $y$ for $x>0$ ($\widehat{\overline{s_u}^{-1}}(x,k) = 2\pi\,\mathbf{1}_{k>0}\,J_0(ku)e^{-kx}$), Plancherel's theorem and $\int_0^\infty x^2 e^{-2kx}dx=\frac{1}{4k^3}$, $\int_0^\infty (1-2kx)^2 e^{-2kx}dx=\frac{1}{2k}$ give
+\begin{align*}
+I_2(L) &:= \int_{\R^2}\frac{1}{2}|S_L|^2 dA = \frac{\pi}{2L^2}\int_0^\infty\frac{(J_0(kb)-J_0(ka))^2}{k^3}\,dk, \\
+I_3(L) &:= \int_{\R^2}\frac{1}{2}|\partial_{\bar z}S_L|^2 dA = \frac{\pi}{4L^2}\int_0^\infty\frac{(J_0(kb)-J_0(ka))^2}{k}\,dk.
+\end{align*}
+Using Weber--Schafheitlin identities~\cite{Watson1944} ($\int_0^\infty k^{-1}J_1(ku)J_1(kv)dk=\min(u,v)/(2\max(u,v))$ and $\int_0^\infty J_1(kb)J_0(ka)dk=1/b$ for $b>a$, $1/(2b)$ for $b=a$) evaluates both integrals in closed form: $I_2(L)=\frac{\pi a^2}{4}\frac{e^{2L}-1-2L}{2L^2}$ and $I_3(L)=\frac{\pi}{4L}$. Applying Theorem~\ref{thm:complementary}(1) via the two-half-ball Lipschitz decomposition $\Omega_R^\pm$ of (H1) to $u^+_L$ and letting $R\to\infty$ proves~\eqref{eq:2d-slit}. For $L\in(0,1]$, $\frac{e^{2L}-1-2L}{2L^2} \le 1 + \frac{2}{3}L + (\frac{e^2}{2}-\frac{19}{6})L^2$ gives the explicit global constant $\frac{3}{8}(\frac{e^2}{2}-\frac{19}{6}) < \frac{1}{5}$.
+
+\textbf{Step 3.4 (Exact 3D Sampson orifice ceiling).} Set $u^+(\bm{r},\hat\bv)=P(\bm{r})-\frac{5}{2}v_a v_b\sigma_{ab}(\bm{r})$ ($\tr\bsigma=0$), so $u^+-P\in\calH_2$, $\nabla\cdot\bPi=\bm{0}\iff\nabla P=\nabla\cdot\bsigma$ (making $\bv\cdot\nabla u^+\in\calH_3\perp\calH_1$), $\Phi_{\calC_+}(u^+)\le\frac{5}{6}\gamma_2^+|\bsigma|_F^2$, and $\Phi_{\calC_-}^*(\bv\cdot\nabla u^+)\le\gamma_{3,\mathrm{eff}}^{-1}\|\bv\cdot\nabla u^+\|^2$. For orifice radius $u\ge a$, the Sampson~\cite{Sampson1891,HappelBrenner1983,Sneddon1966} Stokes pressure on $z>0$ is $P_u(r,z) = -\frac{1}{2}+\int_0^\infty A_u(k) J_0(kr)e^{-kz}dk$ with $A_u(k)=\frac{1}{\pi}(\frac{\sin(ku)}{k}-u\cos(ku))=\frac{u^{3/2}}{\sqrt{2\pi}}k^{1/2}J_{3/2}(ku)$. For every planar mode $e^{ikx-kz}$, $\sigma_{xx}=-\sigma_{zz}=kz e^{ikx-kz}$ and $\sigma_{xz}=ikz e^{ikx-kz}$ vanish identically at $z=0$, killing the wall integral in $\calJ_{\mathrm{even}}$ for \emph{all} $p(\bx)\in[0,1]$. Direct $z$- and $S^2$-integration yields $\int_0^\infty\langle|u^+_{\ell=2}|^2\rangle dz=\frac{5}{6k}$ and $\int_0^\infty\langle|\bv\cdot\nabla u^+|^2\rangle dz=\frac{8}{21}k$. Averaging over $u\in[a,b]$ with weight $w(u)=\frac{ab}{(b-a)u^2}$ telescopes $A(k)=\frac{ab}{\pi(b-a)}(\frac{\sin(ka)}{ka}-\frac{\sin(kb)}{kb})$. Applying Hankel Parseval, $\int_0^\infty k^{-2}\sin(k\alpha)\sin(k\beta)dk=\frac{\pi}{2}\min(\alpha,\beta)$, and $\int_0^\infty k^{-1}J_{3/2}(ku)J_{3/2}(kv)dk=\frac{1}{3}(\min(u,v)/\max(u,v))^{3/2}$ yields $I_2^{\mathrm{3D}}=\frac{5}{9}a^2 b$ and $I_3^{\mathrm{3D}}=\frac{16}{21}\frac{ab}{b-a}$. Writing $b=a+\delta$ and minimizing $\frac{5}{9}\gamma_2^+ a^2(a+\delta)+\frac{16}{21\gamma_{3,\mathrm{eff}}}(a+a^2/\delta)$ at $\delta_*=4\sqrt{3}/\sqrt{35\gamma_2^+\gamma_{3,\mathrm{eff}}}$ via AM--GM on $\Omega_R^\pm$ and letting $R\to\infty$ proves~\eqref{eq:3d-orifice} unconditionally.
+
+\textbf{Step 3.5 (Quasi-ballistic and two-sided Knudsen closure).} Since $\bv\cdot\nabla f_{\mathrm{bal}}^\pm = 0$ identically, $f_{\mathrm{bal}}^\pm\in\calU_\pm$ have zero $\Phi_{\calC_\mp}^*$ bulk terms and boundary terms equal to $G_{\mathrm{bal}}(\Omega)$, immediately giving~\eqref{eq:quasi-ballistic}. For the 2D strip lower bound~\eqref{eq:knudsen-log-lb}, let $u^-(y,\theta)=c(\theta)$ be $y$-independent, $\calT$-odd ($c(\theta+\pi)=-c(\theta)$), and $S_{\bn}$-odd ($c(\pi-\theta)=-c(\theta)$). Then $v_y\partial_y u^- \equiv 0$, $u^-_e\equiv 0$ on $y=\pm W/2$, $I[c] = \frac{2W}{\pi}\int_0^{\pi/2}\cos\theta\,c(\theta)\,d\theta$, and $\calD_{\mathrm{odd}}[c]\le \frac{2}{\pi}\int_0^{\pi/2}(W\gamma_-^{\max}+2\frac{1-p}{1+p}\sin\theta)c(\theta)^2\,d\theta$. Maximizing $2I[c]-\calD_{\mathrm{odd}}[c]$ pointwise gives $c(\theta)=W\cos\theta/(W\gamma_-^{\max}+2\frac{1-p}{1+p}\sin\theta)$ and the exact integral~\eqref{eq:knudsen-log-lb}; setting $\alpha:=\frac{1+p}{2(1-p)}W\gamma_-^{\max}$ gives $\int_0^{\pi/2}\frac{\cos^2\theta\,d\theta}{\alpha+\sin\theta} = \ln(2/\alpha)-1+O(\alpha)$ as $\alpha\to 0$. For the primal upper bound~\eqref{eq:knudsen-log}, define $g_{0,\epsilon}(\theta):=\cos\theta\sgn(\sin\theta)/\max(|\sin\theta|,\epsilon)$ and $u^+_\epsilon(y,\theta) = y(g_{0,\epsilon}(\theta)+A_\epsilon\sin(2\theta))$ with $A_\epsilon = -4\langle\cos\theta,\sin\theta g_{0,\epsilon}-\cos\theta\rangle = \frac{4\epsilon}{\pi}+O(\epsilon^3)$ enforcing $\ell=1$ orthogonality of $v_y\partial_y u^+_\epsilon - v_x \in \calH_-\cap\calH_1^\perp$. Because $u^+_\epsilon\perp\mathbf{1}$ is purely even ($\ell\ge 2$) and $S_{\bn}$-odd on $y=\pm W/2$, applying $\Phi_{\calC_+}\le\gamma_+^{\max}\|\cdot\|^2$ on $(\ker\calC_+)^\perp$ and $\Phi_{\calC_-}^*\le(\gamma_-^{\min})^{-1}\|\cdot\|^2$ on $\calH_-\cap\calH_1^\perp$ gives $\calJ_{\mathrm{even}}[u^+_\epsilon] \le \frac{\gamma_+^{\max} W^3}{12}(\frac{4}{\pi\epsilon}+O(1)) + \frac{W}{\gamma_-^{\min}}(\frac{2\epsilon}{3\pi}+O(\epsilon^2)) + \frac{1+p}{1-p}W^2(\frac{1}{\pi}\ln(2/\epsilon)-\frac{1}{2\pi}+\frac{16}{3\pi^2}\epsilon+O(\epsilon^2))$ (where the $O(\epsilon)$ cross term arises from $2A_\epsilon\int_0^{\pi/2}\sin\theta\,g_{0,\epsilon}\sin(2\theta)\,d\theta$); setting $\epsilon_*=\frac{1}{\sqrt{2}}W\sqrt{\gamma_+^{\max}\gamma_-^{\min}}$ proves~\eqref{eq:knudsen-log}. (For numerical evaluation in Section~\ref{sec:num-channels}, the simpler one-parameter scaled grazing trial $u^+_\epsilon(y,\theta)=c(\epsilon)\,y\,g_{0,\epsilon}(\theta)$---fixing $c(\epsilon)$ to enforce $\ell=1$ orthogonality at $\gamma_R=0$ or optimizing $c(\epsilon)$ quadratically at $\gamma_R>0$, then minimizing over $\epsilon\in(0,1)$---yields the same leading logarithm and tightens the prefactor at intermediate $W/\ell_N$ and high specularity $p$.)
+\end{proof}
+
+\subsection{Theorem 4: Polygonal Fermi Surfaces, Non-RTA Three-Phonon Crystals, and 2D Tomographic Transport}
+
+\begin{theorem}[Anisotropic Viscosity, Three-Phonon BTE, and Tomographic Bounds]
+\label{thm:anisotropic}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Point-group shear and rotational viscosity.)} For a closed pocket-centered Fermi surface with crystal momentum $\bk$ obeying $v_i k_j\in L^2(\calA)$ and $\tau_{ij} := P_{(\ker\calC_+)^\perp}(v_i k_j)$ lying in $\Ran(\calC_+^{1/2})$, decomposing $\tau_{ij} = \tau^{\mathrm{sym}}_{ij} + \tau_A \epsilon_{ij}$ (with $\tau^{\mathrm{sym}}_{ij} := P_{(\ker\calC_+)^\perp}\big[\frac{1}{2}(v_i k_j + v_j k_i)\big]$, $\epsilon_{xy}=+1$ in 2D, and $\tau_A := P_{(\ker\calC_+)^\perp}\big[\frac{1}{2}(v_x k_y - v_y k_x)\big]$) separates symmetric shear viscosity from the nonnegative \emph{rotational viscosity} $\eta_{\mathrm{rot}} := \Phi_{\calC_+}^*(\tau_A) \ge 0$. Assuming $\calC_+$ commutes with the crystal point group, under 2D hexagonal $D_{6h}$ symmetry (e.g.\ $\mathrm{PdCoO}_2$, graphene) Schur's lemma forces symmetric shear viscosity to be isotropic ($\eta_1 = \eta_2 = \eta$), whereas $\bk\not\parallel\bv$ with $\tau_A \neq 0$ produces $\eta_{\mathrm{rot}} > 0$ (contributing $\eta_{\mathrm{rot}}(\partial_x u_y - \partial_y u_x)^2$ in~\eqref{eq:stokes-lb}) together with six-fold orientation-dependent Sharvin conductance $G_{\mathrm{Sh}}(\theta_0)$ and wall friction $\beta_W(\theta_0)$. Under square $D_{4h}$ symmetry, two generically distinct shear viscosities $\eta_1, \eta_2$ arise alongside $\eta_{\mathrm{rot}} \ge 0$ (strictly positive whenever $\tau_A\neq 0$)~\cite{CookLucas2019,Varnavides2020}.
+\item \emph{(Gapless multi-branch non-RTA three-phonon anharmonic BTE.)} For all acoustic and optical phonon branches $\calA = \bigsqcup_{s=1}^{3N_{\mathrm{at}}}\mathrm{BZ}$, write the linearized three-phonon Peierls quadratic form in the temperature-shift units of Section~\ref{sec:setup} over the energy--momentum resonant triad manifold $(\calM_{\mathrm{3ph}}, d\Sigma)$ as
+\begin{equation*}
+\Phi_{\calC_{\mathrm{3ph}}}(g) \;=\; \frac{1}{2 k_B T_0^2}\int_{\calM_{\mathrm{3ph}}} \big(\hbar\omega_1 g(\alpha_1) + \hbar\omega_2 g(\alpha_2) - \hbar\omega_3 g(\alpha_3)\big)^2\,d\Sigma(\alpha_1,\alpha_2,\alpha_3) \;\ge\; 0
+\end{equation*}
+(reducing to $\frac{1}{2 k_B T_0^2}\sum_{\alpha_1,\alpha_2,\alpha_3} \Gamma_{\alpha_1\alpha_2;\alpha_3}(\hbar\omega_1 g_1 + \hbar\omega_2 g_2 - \hbar\omega_3 g_3)^2$ on a finite Brillouin-zone mesh, combining normal and umklapp transitions, plus optional elastic isotope scattering $\Phi_{\calC_{\mathrm{iso}}}(g)=\frac{1}{2}\int_{\calM_{\mathrm{iso}}}(g(\alpha_1)-g(\alpha_2))^2 d\Sigma_{\mathrm{iso}}$ with $\calT$-invariant $d\Sigma_{\mathrm{iso}}\ge 0$, $(\pi_i)_* d\Sigma_{\mathrm{iso}}\ll d\mu$, and $d\mu$-a.e.\ finite rate $\Sigma_{\mathrm{iso}}(\alpha):=\frac{1}{2}\sum_{i=1}^2 \frac{d((\pi_i)_* d\Sigma_{\mathrm{iso}})}{d\mu}(\alpha)<\infty$). Assume $d\Sigma \ge 0$ is invariant under time reversal $(\alpha_1,\alpha_2,\alpha_3)\mapsto(\calT\alpha_1,\calT\alpha_2,\calT\alpha_3)$ and supported on the resonance $\hbar\omega_1+\hbar\omega_2=\hbar\omega_3$, that its three coordinate marginals are absolutely continuous with respect to $d\mu$ ($(\pi_i)_* d\Sigma \ll d\mu$, $i=1,2,3$), and that the total weighted single-mode scattering rate is $d\mu$-a.e.\ finite:
+\begin{equation*}
+\Sigma_{\mathrm{3ph}}(\alpha) \;:=\; \frac{(\hbar\omega_\alpha)^2}{2 k_B T_0^2}\sum_{i=1}^3 \frac{d((\pi_i)_* d\Sigma)}{d\mu}(\alpha) \;<\; \infty \qquad \text{for } d\mu\text{-a.e.\ } \alpha\in\calA
+\end{equation*}
+(automatic on any finite BZ mesh with finite rates $\Gamma_{\alpha_1\alpha_2;\alpha_3}$ and in 3D/2D anharmonic crystals away from singular strictly collinear linear-dispersion resonances where $\Sigma_{\mathrm{3ph}}=\infty$). Despite violating the $L^\infty$ maximum principle due to mixed-sign off-diagonal entries and generally exhibiting $0\in\sigma_{\mathrm{ess}}(\calC_{\mathrm{3ph}})$ (non-closed range) for gapless acoustic branches, the closed form $\Phi_{\calC_{\mathrm{3ph}}}$ is densely defined and generates a self-adjoint operator $\calC_{\mathrm{3ph}}$ with form domain $D(\calC_{\mathrm{3ph}}^{1/2}) = D(\Phi_{\calC_{\mathrm{3ph}}})$ via Kato's first and second representation theorems~\cite{Kato1976} satisfying {\rm (H2)--(H3)} with $\mathbf{1}\in\ker\calC_+$, and the exact normal-collision crystal-momentum nullmode is $\tilde\bq_\alpha := \bq_\alpha/\omega_\alpha$ ($\calC_N\tilde\bq=\bm{0}$). Consequently, Theorems~\ref{thm:complementary} and~\ref{thm:matthiessen} hold for every steady kinetic solution $f\in H_{\mathrm{tr}}(\Omega\times\calA)\cap L^2(\Omega;D(\calC_{\mathrm{3ph}}))$ of the crystal thermal conductance problem $G_{\mathrm{th}}(\Omega)$ (as in {\rm (H3)}, existence of such a solution is a standing hypothesis), and Theorem~\ref{thm:superballistic}(1) holds whenever $\tilde\bq\in L^2(\calA,d\mu;\R^d)\cap D(\calC_U^{1/2})$ (automatic for linear acoustic branches under bounded $\calC_U$, while requiring infrared integrability for 2D quadratic flexural ZA branches), $v_i\tilde q_j\in L^2(\calA,d\mu)$, $\tau_{ij}^{\mathrm{ph}}:=P_{(\ker\calC_+)^\perp}(v_i \tilde q_j)\in\Ran(\calC_+^{1/2})$, and $\calM_{ij}^{\mathrm{ph}}:=\langle v_i,\tilde q_j\rangle$ is symmetric positive-definite (finite static collective phonon viscosity $\eta_{ijab}^{\mathrm{ph}}=\langle\calC_+^{-1/2}\tau_{ij}^{\mathrm{ph}},\calC_+^{-1/2}\tau_{ab}^{\mathrm{ph}}\rangle$) with umklapp-plus-isotope Brinkman drag $(\bm{\Gamma}_U)_{ij}=\langle\calC_U^{1/2}\tilde q_i,\calC_U^{1/2}\tilde q_j\rangle$.
+\item \emph{(Two-dimensional tomographic and coupled-harmonic two-sided strip bounds.)} For a 2D circular Fermi surface on a strip of width $W$ ($E_x=1$, $p\in[0,1)$), assume that $\calC_+$ leaves the even-sine subspace $\calH_e^s := \overline{\mathrm{span}}\{e_{2k,s}=\sqrt{2}\sin(2k\theta)\}_{k\ge 1}$ invariant (no coupling to even cosines $e_{2m,c}$) with restriction $\mathbf{H}_e := \calC_+|_{\calH_e^s}$, and that $\calC_-$ leaves both $\mathrm{span}\{e_{1,c}=\sqrt{2}\cos\theta\}$ (with eigenvalue $\gamma_R\ge 0$) and the odd-cosine subspace $\calH_o^c := \overline{\mathrm{span}}\{e_{2k+1,c}=\sqrt{2}\cos((2k+1)\theta)\}_{k\ge 1}$ invariant (no $e_{1,c}$--$e_{2k+1,c}$ or odd-cosine/odd-sine coupling) with restriction $\mathbf{H}_o := \calC_-|_{\calH_o^c}$:
+\begin{itemize}
+\item[(a)] \emph{(Two-mode dual lower bound via Theorem~\ref{thm:complementary}(2).)} Assuming $e_{2,s}, e_{4,s}\in\Ran(\mathbf{H}_e^{1/2})$ (e.g.\ $\mathbf{H}_e$ invertible on $\calH_e^s$) and $e_{3,c}\in D(\mathbf{H}_o^{1/2})$ with $(\mathbf{H}_o)_{33}:=\Phi_{\mathbf{H}_o}(e_{3,c})$, testing $\calD_{\mathrm{odd}}$ with $u^-(y,\theta)=u_1(y)\cos\theta + u_3(y)\cos(3\theta)$ (even $u_1,u_3$) yields
+\begin{align}
+\label{eq:tomographic}
+G_{\mathrm{strip}}^{\mathrm{2D}}(W) &\;\ge\; \sup_{u_1,u_3}\frac{\left(\frac{1}{2}\int_{-W/2}^{W/2} u_1(y)\,dy\right)^2}{\calD_{\mathrm{tomo}}[u_1,u_3]}, \nonumber\\
+\calD_{\mathrm{tomo}}[u_1,u_3] &:= \int_{-W/2}^{W/2}\!\left[\frac{1}{8}\binom{u_1'-u_3'}{u_3'}^T (\mathbf{H}_e^{-1})^{(2)}\binom{u_1'-u_3'}{u_3'} + \frac{\gamma_R}{2}u_1^2 + \frac{(\mathbf{H}_o)_{33}}{2}u_3^2\right]dy \nonumber\\
+&\quad + \bu_\partial^T \mathbf{W}_{\mathrm{wall}}(p)\,\bu_\partial,
+\end{align}
+where $(\mathbf{H}_e^{-1})^{(2)}$ denotes the $2\times 2$ Gram matrix of $\Phi_{\mathbf{H}_e}^*$ on $\{e_{2,s}, e_{4,s}\}$ (the $(m=2,4)$ subblock of $\mathbf{H}_e^{-1}$ when invertible) and the wall matrix $\mathbf{W}_{\mathrm{wall}}(p) = \frac{1-p}{1+p}\frac{2}{\pi}\big(\begin{smallmatrix} 2/3 & -2/5 \\ -2/5 & 34/35 \end{smallmatrix}\big)$ acts on $\bu_\partial = (u_1(W/2), u_3(W/2))^T$. For diagonal tomographic rates $\gamma_2,\gamma_4 \gg \gamma_3 > 0$ ($\gamma_R=0$)~\cite{Ledwith2019}, $(\mathbf{H}_e^{-1})^{(2)}=\mathrm{diag}(\gamma_2^{-1},\gamma_4^{-1})$, $(\mathbf{H}_o)_{33}=\gamma_3$, and $u_3' = \frac{\gamma_4}{\gamma_2+\gamma_4}u_1'$ reduces bulk shear dissipation to a fraction $\frac{\gamma_2}{\gamma_2+\gamma_4}$, certifying tomographic super-Poiseuille enhancement from below.
+\item[(b)] \emph{(Complementary two-mode primal upper bound via Theorem~\ref{thm:complementary}(1).)} Assuming $e_{2,s}, e_{4,s}\in D(\mathbf{H}_e^{1/2})$ and $e_{3,c}, e_{5,c}\in\Ran(\mathbf{H}_o^{1/2})$ (e.g.\ $\mathbf{H}_o$ invertible on $\calH_o^c$), testing $\calJ_{\mathrm{even}}$ with $u^+(y,\theta)=2 a_2(y)\sin(2\theta) + 2 a_4(y)\sin(4\theta)$ (odd $a_2, a_4$, fixing $a_2(y)=y$ when $\gamma_R=0$) yields
+\begin{align}
+\label{eq:tomographic-ub}
+G_{\mathrm{strip}}^{\mathrm{2D}}(W) \;\le\; \inf_{a_2,a_4}\Bigg\{&\int_{-W/2}^{W/2}\!\left[2\,\bm{a}^T \mathbf{H}_e^{(2)}\bm{a} + \frac{(1-a_2')^2}{2\gamma_R}\right]dy \nonumber\\
+&+ \int_{-W/2}^{W/2}\!\frac{1}{2}\binom{a_2'-a_4'}{a_4'}^T (\mathbf{H}_o^{-1})^{(2)}\binom{a_2'-a_4'}{a_4'}dy \nonumber\\
+&+ \bm{a}\!\left(\tfrac{W}{2}\right)^T \mathbf{W}_{\mathrm{wall}}^+(p)\,\bm{a}\!\left(\tfrac{W}{2}\right)\Bigg\},
+\end{align}
+where $\bm{a}=(a_2,a_4)^T$, $\mathbf{H}_e^{(2)}$ is the $2\times 2$ Gram matrix of $\Phi_{\mathbf{H}_e}$ on $\{e_{2,s},e_{4,s}\}$, $(\mathbf{H}_o^{-1})^{(2)}$ is the $2\times 2$ Gram matrix of $\Phi_{\mathbf{H}_o}^*$ on $\{e_{3,c},e_{5,c}\}$ (the $(m=3,5)$ subblock of $\mathbf{H}_o^{-1}$ when invertible), and $\mathbf{W}_{\mathrm{wall}}^+(p) = \frac{1+p}{1-p}\frac{8}{\pi}\big(\begin{smallmatrix} 16/15 & -32/105 \\ -32/105 & 64/63 \end{smallmatrix}\big)$ (with the $(1-a_2')^2/(2\gamma_R)$ term dropped when $\gamma_R=0$ and $a_2'=1$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 4.1.} In 2D $D_{6h}$, traceless symmetric stresses $(\tau_1,\tau_2)$ span the 2D irreducible representation $E_{2g}$ while $\tau_A$ spans $A_{2g}\perp E_{2g}$; since $\calC_+$ commutes with $D_{6h}$, Schur's lemma forces $\eta|_{E_{2g}}=\eta I_2$ and decouples $\eta_{\mathrm{rot}} = \Phi_{\calC_+}^*(\tau_A) \ge 0$ (strictly positive whenever $\tau_A\neq 0$). In $D_{4h}$, $\tau_1\in B_{1g}$ and $\tau_2\in B_{2g}$ are inequivalent, giving generically distinct $\eta_1, \eta_2$ plus $\eta_{\mathrm{rot}}\ge 0$.
+
+\textbf{Step 4.2.} Because the coordinate marginals satisfy $(\pi_i)_* d\Sigma \ll d\mu$ ($i=1,2,3$), modifying $g$ on a $d\mu$-null set changes each $g(\alpha_i)$ only on a $d\Sigma$-null set, so $\Phi_{\calC_{\mathrm{3ph}}}(g)\in[0,+\infty]$ is well defined on $L^2(\calA,d\mu)$ equivalence classes. By $(a+b-c)^2 \le 3(a^2+b^2+c^2)$ and $(a-b)^2\le 2(a^2+b^2)$, the combined form $\Phi_{\calC_{\mathrm{3ph}}+\calC_{\mathrm{iso}}}(g) := \Phi_{\calC_{\mathrm{3ph}}}(g)+\Phi_{\calC_{\mathrm{iso}}}(g)$ satisfies $\Phi_{\calC_{\mathrm{3ph}}+\calC_{\mathrm{iso}}}(g) \le 3\int_{\calA} (\Sigma_{\mathrm{3ph}}(\alpha)+\Sigma_{\mathrm{iso}}(\alpha))\,|g(\alpha)|^2\,d\mu(\alpha)$; since $\Sigma_{\mathrm{3ph}}+\Sigma_{\mathrm{iso}} < \infty$ $d\mu$-a.e.\ and $\mu(\calA)<\infty$, every bounded measurable function supported on $\{\Sigma_{\mathrm{3ph}}+\Sigma_{\mathrm{iso}} \le n\}$ ($n\in\mathbb{N}$) lies in the form domain $D(\Phi_{\calC_{\mathrm{3ph}}+\calC_{\mathrm{iso}}}) := \{g\in L^2(\calA,d\mu) : \Phi_{\calC_{\mathrm{3ph}}+\calC_{\mathrm{iso}}}(g)<\infty\}$, and by dominated convergence their union is dense in $L^2(\calA,d\mu)$. For lower semicontinuity (closedness), if $g_k \to g$ in $L^2(\calA,d\mu)$ with $\liminf_{k\to\infty}\Phi_{\calC_{\mathrm{3ph}}+\calC_{\mathrm{iso}}}(g_k) < \infty$, extract a subsequence $g_{k_m}$ realizing the $\liminf$ and converging $d\mu$-a.e.\ to $g$; by marginal absolute continuity $(\pi_i)_* d\Sigma \ll d\mu$ and $(\pi_i)_* d\Sigma_{\mathrm{iso}} \ll d\mu$, both integrands converge a.e., so Fatou's lemma yields $\Phi_{\calC_{\mathrm{3ph}}+\calC_{\mathrm{iso}}}(g) \le \liminf_{k\to\infty}\Phi_{\calC_{\mathrm{3ph}}+\calC_{\mathrm{iso}}}(g_k)$. By Kato's first and second representation theorems~\cite{Kato1976}, this densely defined closed nonnegative form generates a unique self-adjoint operator $\calC_{\mathrm{3ph}} \ge 0$ (including $\calC_{\mathrm{iso}}$) commuting with $\calT$ (by $\calT$-invariance of $d\Sigma, d\Sigma_{\mathrm{iso}}$) and obeying $\mathbf{1}\in\ker\calC_+$ (since $\Phi_{\calC_{\mathrm{3ph}}+\calC_{\mathrm{iso}}}(\mathbf{1}) = 0$ on $\hbar\omega_1+\hbar\omega_2=\hbar\omega_3$), satisfying {\rm (H2)--(H3)} without requiring closed range.
+
+\textbf{Step 4.3.} By the assumed invariance of $\calH_e^s$, $\mathrm{span}\{e_{1,c}\}$, and $\calH_o^c$, $\Phi_{\calC_+}^*$ restricts to $\Phi_{\mathbf{H}_e}^*$ on $\calH_e^s$ and $\Phi_{\calC_-}^*$ splits orthogonally across $\mathrm{span}\{e_{1,c}\}\oplus\calH_o^c$. For~\eqref{eq:tomographic}, substituting $u^-=u_1(y)\cos\theta + u_3(y)\cos(3\theta)$ into $\calD_{\mathrm{odd}}$ gives $v_y\partial_y u^- = \frac{1}{2\sqrt{2}}[(u_1'-u_3')e_{2,s} + u_3' e_{4,s}]$, whose $\Phi_{\calC_+}^*$ norm equals $\frac{1}{8}\binom{u_1'-u_3'}{u_3'}^T(\mathbf{H}_e^{-1})^{(2)}\binom{u_1'-u_3'}{u_3'}$, while wall integration ($\int_0^\pi\sin\theta\cos^2\theta\,d\theta=\frac{2}{3}$, $\int_0^\pi\sin\theta\cos\theta\cos 3\theta\,d\theta=-\frac{2}{5}$, $\int_0^\pi\sin\theta\cos^2 3\theta\,d\theta=\frac{34}{35}$) yields $\mathbf{W}_{\mathrm{wall}}(p)$. For~\eqref{eq:tomographic-ub}, substituting $u^+=\sqrt{2}(a_2 e_{2,s}+a_4 e_{4,s})$ into $\calJ_{\mathrm{even}}$ gives $v_x - v_y\partial_y u^+ = \frac{1-a_2'}{\sqrt{2}}e_{1,c} + \frac{a_2'-a_4'}{\sqrt{2}}e_{3,c} + \frac{a_4'}{\sqrt{2}}e_{5,c}$, bulk $\Phi_{\calC_+}(u^+)=2\bm{a}^T\mathbf{H}_e^{(2)}\bm{a}$, bulk $\Phi_{\calC_-}^*$-term $\frac{(1-a_2')^2}{2\gamma_R} + \frac{1}{2}\binom{a_2'-a_4'}{a_4'}^T(\mathbf{H}_o^{-1})^{(2)}\binom{a_2'-a_4'}{a_4'}$, and two-wall integral $\frac{1+p}{1-p}\frac{8}{\pi}\int_0^\pi\sin\theta(a_2\sin 2\theta+a_4\sin 4\theta)^2 d\theta$ $= \bm{a}(W/2)^T\mathbf{W}_{\mathrm{wall}}^+(p)\bm{a}(W/2)$ (via $\int_0^\pi\sin\theta\sin^2(2\theta)\,d\theta=\frac{16}{15}$, $\int_0^\pi\sin\theta\sin(2\theta)\sin(4\theta)\,d\theta=-\frac{32}{105}$, $\int_0^\pi\sin\theta\sin^2(4\theta)\,d\theta=\frac{64}{63}$).
+\end{proof}
+
+\begin{remark}[General Non-RTA Anisotropic and Multi-Branch Primal Upper Bounds]
+\label{rem:aniso-primal}
+For an arbitrary anisotropic Fermi surface or multi-branch phonon dispersion in a diffuse ($p=0$) strip $y\in[-W/2,W/2]$ driven by longitudinal source $S(\alpha)=v_x$ (with crystal momentum $\bk$ for electrons, or $\tilde\bq=\bq/\omega$ for phonons in temperature-shift units, symmetric positive-definite $\calM_{ij}:=\langle v_i k_j\rangle$, and projected stresses $\tau_{ya} := P_{(\ker\calC_+)^\perp}(v_y k_a) \in \Ran(\calC_+)$ solved by minimum-norm $\phi_a \in D(\calC_+)\cap(\ker\calC_+)^\perp$ with $\calC_+\phi_a = \tau_{ya}$ for $a\in\{x,y\}$), Theorem~\ref{thm:complementary}(1) directly supplies a closed-form complementary upper bound matching the exact Poiseuille $W^3$ coefficient of Theorem~\ref{thm:superballistic}(1). Define the $2\times 2$ viscosity Gram matrix $G^{\mathrm{visc}}_{ab}:=\langle \tau_{ya},\phi_b\rangle = \eta_{yayb}$ (assumed invertible), write $\bm{m}_x := (\calM_{xx},\calM_{xy})^T$, $\bm{m}_y := (\calM_{yx},\calM_{yy})^T$, and $\bm{e}_\perp := (\calM_{yy},-\calM_{yx})^T \perp \bm{m}_y$, and include the zero-dissipation transverse hydrostatic pressure mode $p_0 a(y)\mathbf{1}\in\ker\calC_+$ in the primal trial $u^+(y,\alpha)=a(y)\tilde\phi_{\mathrm{st}}(\alpha)$, where $\tilde\phi_{\mathrm{st}} := \phi_{\mathrm{st}} + p_0^*\mathbf{1}$ and $\phi_{\mathrm{st}} := c_x\phi_x + c_y\phi_y \in (\ker\calC_+)^\perp$. Because $\mathbf{1}\in\ker\calC_+$ and $\mu_W[\mathbf{1}]=1$, the pressure mode adds zero bulk $\Phi_{\calC_+}$ and zero wall dissipation, while exact 2D momentum balance $\langle\bk, S - v_y\tilde\phi_{\mathrm{st}}\rangle = \bm{0}$ reads $G^{\mathrm{visc}}\bm{c} + p_0\bm{m}_y = \bm{m}_x$. Minimizing $R_p(p_0) := \Phi_{\calC_+}(\phi_{\mathrm{st}}) = \bm{c}^T G^{\mathrm{visc}}\bm{c}$ over $p_0\in\R$ gives
+\[
+p_0^* = \frac{\bm{m}_y^T (G^{\mathrm{visc}})^{-1}\bm{m}_x}{\bm{m}_y^T (G^{\mathrm{visc}})^{-1}\bm{m}_y}, \qquad \bm{c} = (G^{\mathrm{visc}})^{-1}(\bm{m}_x - p_0^*\bm{m}_y) = \frac{\det\calM}{\bm{e}_\perp^T G^{\mathrm{visc}}\bm{e}_\perp}\,\bm{e}_\perp,
+\]
+so $R_p = \Phi_{\calC_+}(\tilde\phi_{\mathrm{st}}) = (\det\calM)^2/(\bm{e}_\perp^T G^{\mathrm{visc}}\bm{e}_\perp)$ matches the exact Poiseuille $W^3$ coefficient of Theorem~\ref{thm:superballistic}(1) for \emph{every} positive-definite $\calM$ and $G^{\mathrm{visc}}$ (with $p_0^*=0$ identically whenever $\calM_{xy}=G^{\mathrm{visc}}_{xy}=0$, as in our $D_{6h}$ and three-phonon benchmarks). Setting $S_w := 2\int_{\calH_+} v_y(\phi_{\mathrm{st}}-\mu_W[\phi_{\mathrm{st}}])^2\,d\mu$ and testing $\calJ_{\mathrm{even}}$ with odd $a(-y)=-a(y)$:
+\begin{itemize}
+\item When $\calC_R=0$ (with $S - v_y\tilde\phi_{\mathrm{st}}\in\Ran(\calC_-^{1/2})$), admissibility forces $a(y)=y$, yielding
+\begin{equation}
+\label{eq:aniso-primal-cr0}
+G \;\le\; \frac{R_p W^3}{12} + Q_{\mathrm{cm}} W + \frac{S_w W^2}{2}, \qquad Q_{\mathrm{cm}} := \Phi_{\calC_-}^*(S - v_y\tilde\phi_{\mathrm{st}}).
+\end{equation}
+\item When $\calC_R > 0$ (so $S$ and $v_y\tilde\phi_{\mathrm{st}}$ lie in $\Ran(\calC_-^{1/2})$), setting $Q_0:=\Phi_{\calC_-}^*(S)$, $Q_1:=\langle\calC_-^{-1/2}S,\allowbreak\calC_-^{-1/2}(v_y\tilde\phi_{\mathrm{st}})\rangle$, $P_p:=\Phi_{\calC_-}^*(v_y\tilde\phi_{\mathrm{st}})$, and $\mu:=\sqrt{R_p/P_p}$, optimizing $a(y)=c\sinh(\mu y)$ yields
+\begin{equation}
+\label{eq:aniso-primal-crpos}
+G \;\le\; Q_0 W - \frac{2 Q_1^2\sinh(\mu W/2)}{P_p\mu\cosh(\mu W/2) + S_w\sinh(\mu W/2)}.
+\end{equation}
+\end{itemize}
+Equations~\eqref{eq:aniso-primal-cr0}--\eqref{eq:aniso-primal-crpos} produce all hexagonal $D_{6h}$ and three-phonon upper bounds in Table~\ref{tab:geom_mag}, Fig.~\ref{fig:anisotropic}, and Section~\ref{sec:experiments}.
+\end{remark}
+
+\subsection{Theorem 5: Exact Cherkaiev--Gibiansky Complementary Laws at Arbitrary Magnetic Field \texorpdfstring{$\bB(\bx)\neq\bm{0}$}{B(x) != 0}}
+
+\begin{theorem}[Magnetic-Field Cherkaiev--Gibiansky Complementary Laws]
+\label{thm:magnetic}
+Assume {\rm (H1)--(H5)} with an arbitrary bounded measurable 3D magnetic field $\bB(\bx)$. Let $f(\pm\bB) \in H_{\mathrm{tr}}(\Omega\times\calA)\cap \calD(\calL_B)\cap L^2(\Omega;D(\calC))$ solve $(\bv\cdot\nabla \pm \calL_B + \calC) f(\pm\bB) = 0$ under {\rm (H4)}, and set $h := \frac{1}{2}(f(\bB)+f(-\bB))=h^++h^-$, $a:=\frac{1}{2}(f(\bB)-f(-\bB))=a^++a^-$.
+\begin{enumerate}
+\item \emph{(Finite-geometry Onsager--Casimir reciprocity.)} $G(\bB) = G(-\bB)$ holds identically.
+\item \emph{(Primal upper bound on $G(\bB)$.)} For every $(u^+, w^-)$ with $u^+\in H_{\mathrm{tr}}(\Omega\times\calA)\cap \calD(\calL_{B,+})\cap L^2(\Omega;D(\calC_+^{1/2}))$ and $w^-\in H_{\mathrm{tr}}(\Omega\times\calA)\cap \calD(\calL_{B,-})\cap L^2(\Omega;D(\calC_-^{1/2}))$ obeying $\bv\cdot\nabla u^+ + \calL_{B,-} w^- \in \Ran(\calC_-^{1/2})$, $\bv\cdot\nabla w^- + \calL_{B,+} u^+ \in \Ran(\calC_+^{1/2})$ a.e.\ (integrable $\Phi_{\calC_\mp}^*$), $\int_{\calH_+} v_n w^-_e\,d\mu = 0$ on $\Gamma_W$, and $u^+_o = w^-_e = 0$ on $\{p=1\}$,
+\begin{align}
+\label{eq:J-B}
+G(\bB) \;\le\; \calJ_{\bB}[u^+, w^-] &:= \int_\Omega\Big[\Phi_{\calC_+}(u^+) + \Phi_{\calC_-}(w^-) + \Phi_{\calC_-}^*(\bv\cdot\nabla u^+ + \calL_{B,-} w^-) \nonumber\\
+&\qquad\quad + \Phi_{\calC_+}^*(\bv\cdot\nabla w^- + \calL_{B,+} u^+)\Big]\,dV \nonumber\\
+&\quad + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n\big((u^+ - g_{\mathrm{in}})^2 + (w^-)^2\big)\,d\mu\,dS \nonumber\\
+&\quad + 2\int_{\Gamma_W}\!\int_{\calH_+} v_n\Bigg[\frac{1-p}{1+p}\big((u^+_e-\mu_W[u^+])^2+(w^-_o)^2\big) \nonumber\\
+&\qquad\qquad\qquad\qquad + \frac{1+p}{1-p}\big((u^+_o)^2+(w^-_e)^2\big)\Bigg]d\mu\,dS,
+\end{align}
+with equality attained at $(u^+,w^-)=(h^+,a^-)$.
+\item \emph{(Dual lower bound on $G(\bB)$.)} For every $(u^-, w^+)$ with $u^-\in H_{\mathrm{tr}}(\Omega\times\calA)\cap \calD(\calL_{B,-})\cap L^2(\Omega;D(\calC_-^{1/2}))$ and $w^+\in H_{\mathrm{tr}}(\Omega\times\calA)\cap \calD(\calL_{B,+})\cap L^2(\Omega;D(\calC_+^{1/2}))$ obeying $\bv\cdot\nabla u^- + \calL_{B,+} w^+ \in \Ran(\calC_+^{1/2})$, $\bv\cdot\nabla w^+ + \calL_{B,-} u^- \in \Ran(\calC_-^{1/2})$ a.e.\ (when $\calC_R=0$, exact Hall-field and Hall-viscosity force balance), $\int_{\calH_+} v_n u^-_e\,d\mu = 0$ on $\Gamma_W$, and $u^-_e = w^+_o = 0$ on $\{p=1\}$, define
+\begin{align}
+\label{eq:D-B-def}
+\calD_{\bB}[u^-, w^+] &:= \int_\Omega\Big[\Phi_{\calC_-}(u^-) + \Phi_{\calC_+}(w^+) + \Phi_{\calC_+}^*(\bv\cdot\nabla u^- + \calL_{B,+} w^+) \nonumber\\
+&\qquad\quad + \Phi_{\calC_-}^*(\bv\cdot\nabla w^+ + \calL_{B,-} u^-)\Big]\,dV \nonumber\\
+&\quad + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n\big((u^-)^2 + (w^+)^2\big)\,d\mu\,dS \nonumber\\
+&\quad + 2\int_{\Gamma_W}\!\int_{\calH_+} v_n\Bigg[\frac{1+p}{1-p}\big((u^-_e)^2+(w^+_o)^2\big) \nonumber\\
+&\qquad\qquad\qquad\qquad + \frac{1-p}{1+p}\big((u^-_o)^2+(w^+_e-\mu_W[w^+])^2\big)\Bigg]d\mu\,dS.
+\end{align}
+Then $G(\bB) \ge 2 I[u^-] - \calD_{\bB}[u^-,w^+]$ (attaining equality at $(u^-,w^+)=(h^-,a^+)$) and, whenever $\calD_{\bB}[u^-,w^+] > 0$,
+\begin{equation}
+\label{eq:D-B}
+G(\bB) \;\ge\; \frac{I[u^-]^2}{\calD_{\bB}[u^-,w^+]},
+\end{equation}
+with equality attained at $(u^-,w^+)=\lambda(h^-,a^+)$ for any $\lambda\neq 0$ whenever $G(\bB) > 0$.
+\item \emph{(Closed-form strip negative MR and viscosity-independent Corbino positive $B^2$ MR.)} For an isotropic 2D circular FS ($v_F=1$, $\mu(\calA)=1$) in uniform $\bB = B\hat{\bm{z}}$ (cyclotron frequency $\omega_c = e B v_F/(\hbar k_F) = e B/(\hbar k_F)$ at $v_F=1$, so $\calL_B = -\omega_c\partial_\theta$), define the dipole momentum-relaxation bound $\gamma_R := \sup_{\|\bm{e}\|=1} 2\Phi_{\calC_-}(\bm{e}\cdot\bv) \ge 0$:
+\begin{itemize}
+\item[(a)] On a diffuse strip of width $W$, assume $\calH_2$ is an invariant eigenspace of $\calC_+$ with rate $\gamma_2 > 0$ (automatic for rotationally invariant $\calC_+$) and $\Phi_{\calC_-}^*(h)\le\gamma_{3,\mathrm{eff}}^{-1}\|h\|^2$ on $\calH_3$ ($\gamma_{3,\mathrm{eff}}>0$). Then the upper bound below holds for any $\calC_{R,-}\ge 0$ (with $\calC_{R,+}=0$), and when $\gamma_R=0$ (i.e.\ $\calC_-|_{\calH_1} = 0$) both sides hold:
+\begin{gather}
+\frac{\gamma_2 W^3}{6}\!\left[1 + \frac{(2\omega_c/\gamma_2)^2}{1 + \frac{3}{\gamma_2\gamma_{3,\mathrm{eff}} W^2} + \frac{128}{15\pi\gamma_2 W}}\right] + \frac{3\pi}{16}W^2 \;\le\; G_{\mathrm{strip}}(\omega_c) \nonumber\\
+\le\; \frac{\gamma_2 W^3}{6}\!\left[1 + \left(\frac{2\omega_c}{\gamma_2}\right)^2\right] + \frac{32}{15\pi}W^2 + \frac{W}{2\gamma_{3,\mathrm{eff}}}.
+\label{eq:strip-mr}
+\end{gather}
+\item[(b)] On a Corbino annulus $\{r_1 < r < r_2\}$, for \emph{every} non-RTA $\calC = \calC_N + \calC_R \ge 0$ ($\calC_N\bv = \bm{0}$, independent of viscosity!), whenever $G_{\mathrm{Corbino}}(B) > 0$,
+\begin{equation}
+\label{eq:corbino-mr}
+R_{\mathrm{Corbino}}(B) \;\ge\; \frac{1}{2 G_{\mathrm{Sh}}(r_1)} + \frac{1}{2 G_{\mathrm{Sh}}(r_2)} + \frac{\omega_c^2 (r_2^2 - r_1^2)^2}{\frac{16}{3}(r_1^3 + r_2^3) + \pi\gamma_R(r_2^4 - r_1^4)}.
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 5.1 (Onsager--Casimir).} Let $\tilde f_- := \calT f(-\bB)$, which obeys $(-\bv\cdot\nabla - \calL_B + \calC)\tilde f_- = 0$. Taking $\langle\tilde f_-, (\bv\cdot\nabla + \calL_B + \calC)f(\bB)\rangle - \langle f(\bB), (-\bv\cdot\nabla - \calL_B + \calC)\tilde f_-\rangle$ over $\Omega$ cancels $\calC$ (self-adjoint) and $\calL_B$ (skew-adjoint), leaving $\int_{\partial\Omega}\langle v_n, f(\bB)\tilde f_-\rangle\,dS = 0$. The wall integral vanishes identically by~\eqref{eq:wall-bc}, and on $\Gamma_c$ we have $f(\pm\bB,\calT\alpha)=g_{\mathrm{in}}$ on $\calH_+$, leaving $\int_{\Gamma_c}\!\int_{\calH_+} v_n g_{\mathrm{in}}(f(\bB,\alpha)-f(-\bB,\alpha))\,d\mu\,dS = \int_{\Gamma_c} g_{\mathrm{in}}(\bj(\bB)-\bj(-\bB))\cdot\bn\,dS = G(-\bB)-G(\bB) = 0$.
+
+\textbf{Step 5.2 (Coupled $(h,a)$ system and exact dissipation).} Adding and subtracting $(\bv\cdot\nabla \pm \calL_B + \calC)f(\pm\bB)=0$ and projecting onto $\calH_\pm$ yields
+\[
+\bv\cdot\nabla h^- + \calC_+ h^+ + \calL_{B,+} a^+ = 0, \qquad \bv\cdot\nabla h^+ + \calC_- h^- + \calL_{B,-} a^- = 0,
+\]
+\[
+\bv\cdot\nabla a^- + \calC_+ a^+ + \calL_{B,+} h^+ = 0, \qquad \bv\cdot\nabla a^+ + \calC_- a^- + \calL_{B,-} h^- = 0,
+\]
+with $h^+ - h^- = g_{\mathrm{in}}$ and $a^+ = a^-$ on $\Gamma_c$, and both $h,a$ obeying~\eqref{eq:wall-parity} on $\Gamma_W$. Averaging~\eqref{eq:exact-dissipation} for $\pm\bB$ via the parallelogram law gives $G(\bB) = \int_\Omega(\Phi_{\calC_+}(h^+) + \Phi_{\calC_-}(h^-) + \Phi_{\calC_+}(a^+) + \Phi_{\calC_-}(a^-))\,dV + 2\int_{\Gamma_c}\!\int_{\calH_+} v_n((h^-)^2+(a^-)^2)\,d\mu\,dS + \mathrm{Wall}[h] + \mathrm{Wall}[a]$.
+
+\textbf{Step 5.3 (Primal and dual completion of squares).} Writing $z_1^-:=\calC_-^{-1/2}(\bv\cdot\nabla u^+ + \calL_{B,-}w^-)$ and $z_2^+:=\calC_+^{-1/2}(\bv\cdot\nabla w^- + \calL_{B,+}u^+)$, form the nonnegative remainder $Q_{\bB}^{\mathrm{pr}}[u^+,w^-]$ summing $\|\calC_+^{1/2}(u^+-h^+)\|^2 + \|\calC_-^{1/2}(w^--a^-)\|^2 + \|z_1^- + \calC_-^{1/2}h^-\|^2 + \|z_2^+ + \calC_+^{1/2}a^+\|^2$ over $\Omega$ plus the corresponding contact/wall squares (requiring no closed range of $\calC_\pm$). In the bulk cross terms, $u^+, w^- \in \calD(\calL_{B,\pm})$ ensures $\calL_{B,+}u^+, \calL_{B,-}w^- \in L^2(\Omega\times\calA)$, so all four $\calL_B$ pairings lie in $L^1(\Omega)$ and cancel identically by fiberwise skew-adjointness $\calL_{B,\pm}(\bx)^* = -\calL_{B,\pm}(\bx)$: $\langle u^+,\calL_{B,+}a^+\rangle + \langle\calL_{B,+}u^+,a^+\rangle = 0$ and $\langle w^-,\calL_{B,-}h^-\rangle + \langle\calL_{B,-}w^-,h^-\rangle = 0$. The streaming cross terms cancel the contact/wall cross terms identically by~\eqref{eq:green}, leaving $0 \le Q_{\bB}^{\mathrm{pr}} = \calJ_{\bB}[u^+,w^-] - G(\bB)$ with equality at $(h^+,a^-)$. Repeating with $(u^+,w^-)\leftrightarrow(w^+,u^-)$ yields $0 \le Q_{\bB}^{\mathrm{du}} = \calD_{\bB}[u^-,w^+] - 2I[u^-] + G(\bB)$, proving~\eqref{eq:D-B} with equality at $\lambda(h^-,a^+)$.
+
+\textbf{Step 5.4 (Corollaries 4(a)--(b)).} Under {\rm (H5)}, $\calL_B = -\omega_c\partial_\theta$. For the strip upper bound in~\eqref{eq:strip-mr}, set $u^+=2y\sin(2\theta)\in\calH_2$, $w^-=0$ in $\calJ_{\bB}$; $\calL_{B,+}u^+ = -4\omega_c y\cos(2\theta)\in\calH_2$ adds $\frac{2\omega_c^2 W^3}{3\gamma_2} = \frac{\gamma_2 W^3}{6}(2\omega_c/\gamma_2)^2$, while $v_y\partial_y u^+ - v_x = -\cos(3\theta)\in\calH_3$ contributes at most $W/(2\gamma_{3,\mathrm{eff}})$. For the strip lower bound, set $u^-=[A(W^2/4-y^2)+c]\cos\theta$ and $w^+=\psi_H(y)+B_H y\cos(2\theta)$ in $\calD_{\bB}$ with $\psi_H'=-\omega_c[A(W^2/4-y^2)+c]+\frac{1}{2}B_H$ (canceling $\ell=1$ in $v_y\partial_y w^+ - \omega_c\partial_\theta u^- = \frac{1}{2}B_H\sin(3\theta)\in\calH_3$, while $v_y\partial_y u^- - \omega_c\partial_\theta w^+ = -(A - 2\omega_c B_H)y\sin(2\theta)$); using $\int_0^\pi\sin\theta(\cos 2\theta+\frac{1}{3})^2 d\theta = \frac{32}{45}$ gives $\calD_{\bB} \le \frac{W^3}{24\gamma_2}(A-2\omega_c B_H)^2 + (\frac{\gamma_2 W^3}{24}+\frac{W}{8\gamma_{3,\mathrm{eff}}}+\frac{16W^2}{45\pi})B_H^2 + \frac{4}{3\pi}c^2$, whose analytic minimization over $(B_H, A, c)$ gives~\eqref{eq:strip-mr}. For the Corbino bound~\eqref{eq:corbino-mr}, test $\calJ_{\bB}$ with the angular-momentum pair $u^+(r)=c_0 + \frac{\omega_c K}{2}r^2$ and $w^-(\bm{r},\theta)=K(x v_y - y v_x) = K r\sin(\theta-\varphi)$, for which $\bv\cdot\nabla u^+ + \calL_{B,-}w^- = \omega_c K r\cos(\theta-\varphi) - \omega_c K r\cos(\theta-\varphi) \equiv 0$, $\bv\cdot\nabla w^- \equiv 0$, $\calL_{B,+}u^+\equiv 0$, and $\calC_+ u^+\equiv 0$ identically! Only bulk $\calC_-$ dissipation $\le \frac{\pi\gamma_R}{4}(r_2^4-r_1^4)K^2$ and contact terms $2 G_{\mathrm{Sh}}(r_1)(u^+(r_1)-\frac{1}{2})^2 + 2 G_{\mathrm{Sh}}(r_2)(u^+(r_2)+\frac{1}{2})^2 + \frac{4}{3}(r_1^3+r_2^3)K^2$ remain; sequential minimization over $c_0$ and $K$ yields~\eqref{eq:corbino-mr}.
+\end{proof}
+
+\section{Direct Kinetic Simulations Across Regimes, Geometries, and Magnetic Fields}
+\label{sec:numerics}
+
+To test Theorems~\ref{thm:complementary}--\ref{thm:magnetic} across every transport regime, boundary condition, collision structure, and magnetic-field topology, we solve the steady linearized Boltzmann--Peierls equation directly by discrete-ordinates finite-difference, Chebyshev--Nystr\"om spectral, and Keller-box schemes without invoking hydrodynamic closures: kinetic Suites~1A, 1B, 2A, 2B, 3A, and~4 (as well as the five experimental benchmark models of Suite~5 in Section~\ref{sec:experiments}) evaluate two-rate Callaway operators ($\gamma_N, \gamma_R$), whereas Suites~1C and~3B solve genuinely non-RTA collision matrices with strong off-diagonal harmonic coupling and mixed-sign anharmonic three-phonon scattering. Throughout Tables~\ref{tab:channels}--\ref{tab:geom_mag}, 2D strip conductances are normalized to unit width $W=1$ ($\gamma_N = W/\ell_N$) and 3D pipe conductances to unit radius $R=1$ ($\gamma_N = R/\ell_N$). Across the four kinetic benchmark suites (Suites~1--4, totaling $47 + 32 + 24 + 33 + 20 = 156$ parameter points spanning 2D strips, 3D pipes, 2D Corbino disks, 2D spatial--angular slits and thick-barrier constrictions, hexagonally warped Fermi surfaces, multi-branch three-phonon crystals, and homogeneous/inhomogeneous magnetic fields; experimental Suite~5 is analyzed separately in Section~\ref{sec:experiments}), every applicable lower and upper bound holds with \textbf{zero violations} (ballistic $r_1/\ell_N=0$ and $B\neq 0$ Corbino rows test the universal ceiling/resistance floor only, without a tabulated lower bound on $G$), and grid-refinement checks confirm 2D strip convergence to $< 2\times 10^{-4}$ (at $W/\ell_N=10, p=0.3$: $G = 2.8455, 2.8464, 2.8467$ at $(N_y,N_\theta)=(60,48), (100,64), (160,96)$), 3D pipe spectral convergence to $< 5\times 10^{-6}$ (at $R/\ell_N=10$: $8.09585, 8.09602, 8.09605, 8.09607$; at $R/\ell_N=30$: $21.1659, 21.1675, 21.1677, 21.1678$), Corbino disk convergence to $< 4.6\times 10^{-5}$ ($120\times 320 \to 150\times 448$, with exact ballistic $G/G_{\mathrm{Sh}}(r_1)=1.000000$ to $< 2\times 10^{-14}$), and hexagonal $\mathrm{PdCoO}_2$ grazing-clustered angular quadrature convergence to $< 4\times 10^{-8}$ ($N_\phi=256/384$). Printed lower bounds in Tables~\ref{tab:channels}--\ref{tab:experiments} are rounded downward and printed upper bounds are rounded upward so that every displayed inequality remains strictly valid.
+
+\subsection{2D Strips, 3D Circular Pipes, Partial Specularity, and Tomographic Non-RTA Flow}
+\label{sec:num-channels}
+
+Table~\ref{tab:channels} and Fig.~\ref{fig:crossover} summarize Suite~1 (47 parameter points, 0 violations) testing Theorems~\ref{thm:complementary}, \ref{thm:superballistic}(2), and~\ref{thm:anisotropic}(3).
+\begin{itemize}
+\item \emph{Full ballistic--Knudsen--Poiseuille crossover in 2D strips:} Across $W/\ell_N \in [0.02, 50]$ at $p=0$, the exact conductance exhibits the classic Knudsen minimum ($G_{\min} = 0.965$ near $W/\ell_N \approx 0.5$--$1.0$). While the single-harmonic stress upper bound~\eqref{eq:2d-strip} diverges as $O(\ell_N/W)$ in the ballistic regime, the two-sided Knudsen logarithmic sandwich~\eqref{eq:knudsen-log-lb}--\eqref{eq:knudsen-log} closes the ballistic and Knudsen regimes from both sides: at $W/\ell_N = 0.02$, the grazing-angle primal ceiling stays within $5.5\%$ of the exact BTE ($1.617$ vs.\ $1.533$), while the closed-form Knudsen dual lower bound~\eqref{eq:knudsen-log-lb} reaches $1.373$ ($89.6\%$ of exact, improving sharply over the $0.592$ Stokes floor). In the hydrodynamic regime ($W/\ell_N = 10$--$50$), the analytical sandwich~\eqref{eq:2d-strip} tightens to $1.1\%$--$6.0\%$ total width.
+\item \emph{3D circular pipes and partial wall specularity:} For diffuse 3D pipes ($R/\ell_N \in [0.1, 30]$), the closed-form sandwich~\eqref{eq:3d-pipe} brackets the exact 3D cylindrical BTE tightly in the hydrodynamic regime. Varying wall specularity $p \in [0, 0.9]$ in 2D strips ($W/\ell_N = 10$) spans a $5.6$-fold range in conductance ($G = 2.332$ at $p=0$ to $G = 12.965$ at $p=0.9$), with $5.15\%$ total bracket width at $p=0.9$ ($\le 11.0\%$ across all $p\in[0,0.9]$), consistent with bounds whose slip terms scale as $(1+p)/(1-p)$.
+\item \emph{Non-RTA off-diagonal collisions and 2D tomographic odd--even regime:} Modeling even harmonic rates $\gamma_m = \gamma_2(m/2)^2$ ($m=2,4,\dots,14$), tomographic odd rates $\gamma_m = \gamma_3((m-1)/2)^4$ ($m=3,5,\dots,15$, isotropic ceiling $\gamma_2(15/2)^2$ for $m>15$), and symmetric off-diagonal couplings $C_{24}=c_{24}\sqrt{\gamma_2\gamma_4}$, $C_{35}=c_{24}\sqrt{\gamma_3\gamma_5}$, when odd angular harmonics relax slowly ($\gamma_3/\gamma_2 \in \{0.1, 0.02, 0.005\}$ at $\gamma_2=20$)~\cite{Ledwith2019}, the 1-mode Stokes lower bound misses the tomographic conductance surge ($3.922$ vs.\ exact $7.230$ at $\gamma_3/\gamma_2=0.005$), whereas the 2-mode tomographic lower bound~\eqref{eq:tomographic} jumps to $7.168$ ($0.86\%$ below exact) and the complementary 2-mode primal upper bound~\eqref{eq:tomographic-ub} (via Theorem~\ref{thm:complementary}(1)) gives $7.255$ ($0.34\%$ above exact). Introducing strong off-diagonal harmonic coupling ($c_{24} = \pm 0.6, 0.7$, using the exact Schur-complement rate $\gamma_{2,\mathrm{eff}}$ in~\eqref{eq:schur-rates} and the coupled blocks in~\eqref{eq:tomographic}--\eqref{eq:tomographic-ub}) preserves all inequalities cleanly.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Selected direct kinetic benchmarks for 2D strips ($W=1$), 3D pipes ($R=1$), partial wall specularity, and 2D tomographic non-RTA transport (Theorems~\ref{thm:complementary}, \ref{thm:superballistic}, and~\ref{thm:anisotropic}; 47/47 cases pass with 0 violations). Lower bounds and \texttt{LB/Ex} ratios are rounded downward, and upper bounds and \texttt{UB/Ex} ratios are rounded upward, from unrounded values.}
+\label{tab:channels}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xccccc@{}}
+\toprule
+System / Regime & Parameters & Dual LB & Exact BTE & Primal UB & LB/Ex & UB/Ex \\
+\midrule
+2D Strip (Knudsen) & $W/\ell_N=0.02,\; p=0$ & 0.592 & 1.533 & 1.617$^{\ddagger}$ & 0.386 & 1.055 \\
+2D Strip (Knudsen min.) & $W/\ell_N=0.50,\; p=0$ & 0.672 & 0.965 & 0.996$^{\ddagger}$ & 0.696 & 1.032 \\
+2D Strip (Hydrodynamic) & $W/\ell_N=10.0,\; p=0$ & 2.255 & 2.332 & 2.396 & 0.967 & 1.028 \\
+2D Strip (Deep Poiseuille) & $W/\ell_N=50.0,\; p=0$ & 8.922 & 8.973 & 9.023 & 0.994 & 1.006 \\
+2D Strip (Partial spec.) & $W/\ell_N=10.0,\; p=0.3$ & 2.760 & 2.846 & 2.978 & 0.969 & 1.047 \\
+2D Strip (Partial spec.) & $W/\ell_N=10.0,\; p=0.9$ & 12.858 & 12.965 & 13.527$^{\ddagger}$ & 0.991 & 1.044 \\
+2D Strip (Brinkman) & $W/\ell_N=10.0,\; W/\ell_R=1.0$ & 0.388 & 0.392 & 0.397 & 0.992 & 1.012 \\
+\midrule
+3D Pipe (Diffuse) & $R/\ell_N=1.0,\; \gamma_R=0$ & 2.050 & 2.354 & 2.740 & 0.871 & 1.164 \\
+3D Pipe (Diffuse) & $R/\ell_N=10.0,\; \gamma_R=0$ & 7.941 & 8.096 & 8.227 & 0.980 & 1.017 \\
+3D Pipe (Diffuse) & $R/\ell_N=30.0,\; \gamma_R=0$ & 21.031 & 21.168 & 21.287 & 0.993 & 1.006 \\
+\midrule
+2D Tomo. (2-mode) & $\gamma_2=20,\; \gamma_3/\gamma_2=0.02$ & 4.976$^{\dagger}$ & 4.992 & 5.000$^{\dagger}$ & 0.996 & 1.002 \\
+2D Tomo. (Deep odd--even) & $\gamma_2=20,\; \gamma_3/\gamma_2=0.005$ & 7.168$^{\dagger}$ & 7.230 & 7.255$^{\dagger}$ & 0.991 & 1.004 \\
+2D Tomo. + off-diag. & $\gamma_2=20,\; \gamma_3/\gamma_2=0.02,\; c_{24}=0.5$ & 4.788$^{\dagger}$ & 5.280 & 5.287$^{\dagger}$ & 0.906 & 1.002 \\
+\bottomrule
+\end{tabularx}
+\smallskip\\
+\footnotesize{$^{\ddagger}$One-parameter scaled grazing-angle primal trial $u^+_\epsilon = c(\epsilon)\,y\,g_{0,\epsilon}(\theta)$ of Step~3.5 minimized over $\epsilon\in(0,1)$ (strictly tighter than the 1-harmonic stress bound~\eqref{eq:2d-strip}, which gives $14.619$ at $p=0.9$); at $W/\ell_N=0.02$, the Knudsen dual lower bound~\eqref{eq:knudsen-log-lb} raises the LB from $0.592$ to $1.373$. $^{\dagger}$Two-mode $(m=1,3)$ dual lower bound~\eqref{eq:tomographic} and complementary $(m=2,4)$ primal upper bound~\eqref{eq:tomographic-ub} (Theorem~\ref{thm:complementary}(1)--(2) and Theorem~\ref{thm:anisotropic}(3)); 1-mode Stokes dual LB using $\gamma_{2,\mathrm{eff}}$ gives $3.922$ ($\gamma_3/\gamma_2=0.02, 0.005$) and $3.089$ ($c_{24}=0.5$).}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_crossover_sandwich.pdf}
+\caption{Complementary variational sandwiches across channel regimes (Suite~1, 47/47 cases, 0 violations). (a) Diffuse 2D strip ($W=1$) across $W/\ell_N \in [0.02, 50]$: combining the stress bound~\eqref{eq:2d-strip} with the evaluated grazing-angle trial $\inf_\epsilon \calJ_{\mathrm{even}}[u^+_\epsilon]$ (asymptotics~\eqref{eq:knudsen-log}) yields an explicit upper bound within $0.6\%$--$10.7\%$ of the exact BTE across 2,500-fold Knudsen variation, while combining the Stokes~\eqref{eq:2d-strip} and Knudsen-log~\eqref{eq:knudsen-log-lb} dual lower bounds lifts the lower bound at $W/\ell_N=0.02$ from $0.592$ (Stokes alone) to $1.373$ (within $10.4\%$ of exact). (b) Diffuse 3D circular pipe ($R=1$)~\eqref{eq:3d-pipe}. (c) Partial wall specularity $p \in [0, 0.9]$ at $W/\ell_N = 10$, consistent with bounds whose slip terms scale as $(1+p)/(1-p)$.}
+\label{fig:crossover}
+\end{figure}
+
+\subsection{Corbino Disks, 2D Superballistic Slits, Polygonal Metals, and Three-Phonon Crystals}
+\label{sec:num-geom}
+
+Table~\ref{tab:geom_mag} and Figs.~\ref{fig:corbino_slits}--\ref{fig:magnetic} collect Suites~2A, 2B, 3, and~4 (109 parameter points, 0 violations) testing finite-geometry superballistic ceilings, 2D slits and thick-barrier constrictions, anisotropic rotational viscosity, non-$M$-matrix three-phonon collisions, and magnetic fields.
+\begin{itemize}
+\item \emph{2D Corbino disk ($B=0$ and $B\neq 0$, Fig.~\ref{fig:corbino_slits}a and Fig.~\ref{fig:magnetic}b):} Using a sparse moment-coupled conservative finite-volume solver ($N_r=120, N_\theta=320$; max refinement shift $4.5\times 10^{-5}$ to $150\times 448$, recovering exact ballistic $G/G_{\mathrm{Sh}}(r_1)=1.000000$ to $<2\times 10^{-14}$ across $r_2/r_1 \in \{2, 5, 10, 20\}$), across $r_1/\ell_N \in [0, 40]$ the exact Corbino conductance rises monotonically above the ballistic Sharvin limit $G_{\mathrm{Sh}}(r_1)$ and saturates cleanly below the Theorem~\ref{thm:matthiessen} ceiling $2 G_{\mathrm{Sh}}(r_1)/(1 + r_1/r_2)$ (reaching $1.810\,G_{\mathrm{Sh}}(r_1) < 1.905\,G_{\mathrm{Sh}}(r_1)$ at $r_2/r_1=20, r_1/\ell_N=40$, bounded below at $1.738\,G_{\mathrm{Sh}}(r_1)$ by Theorem~\ref{thm:superballistic}(1), which for the radial unit-current-flux velocity $\bu(\bm{r})=(\pi r)^{-1}\hat{\bm{r}}$ (obeying $I[\calM\bu]=1$ since $\calM=\frac{1}{2}I_2$) gives the exact closed-form resistance upper bound $R_{\mathrm{Corbino}}(\bm{0}) \le \frac{16}{3\pi^2}(G_{\mathrm{Sh}}(r_1)^{-1}+G_{\mathrm{Sh}}(r_2)^{-1}) + R_{\mathrm{Ohm}} + (2\pi\gamma_{2,\mathrm{eff}})^{-1}(r_1^{-2}-r_2^{-2})$, approaching $\frac{3\pi^2}{16}G_{\mathrm{Sh}}(r_1)\approx 1.851\,G_{\mathrm{Sh}}(r_1)$ as $r_1/\ell_{2,\mathrm{eff}}, r_2/r_1\to\infty$ at $\gamma_R=0$). At $B\neq 0$, exact resistance $R_{\mathrm{Corbino}}(B)$ exhibits strong positive magnetoresistance strictly above the viscosity-independent $B^2$ floor~\eqref{eq:corbino-mr} while satisfying Onsager--Casimir reciprocity $|G(B)-G(-B)|/G(B) \le 1.7\times 10^{-8}$.
+\item \emph{Direct 2D $(x,y,\theta)$ spatial--angular slits and thick-barrier constriction (Suite~2B, Fig.~\ref{fig:corbino_slits}b):} Using a second-order asymptotic-preserving diamond-difference solver accelerated by float64 restarted GMRES(80) ($N_x=N_y=96, N_\theta=32$ on a $6W\times 6W$ reservoir box with specular outer top/bottom walls $p=1$ at $y=\pm 3W$, converging all 24 production cases to fixed-point residual $\le 1.5\times 10^{-8}$ and current-conservation error $\le 5.4\times 10^{-7}$, and recovering exact ballistic $G_{\mathrm{bal}}^{\mathrm{2D}} = W/\pi = 0.31831$ to $<2\times 10^{-8}$ at $W/\ell_N=0$), we simulate specular slits ($p=1$), diffuse slits ($p=0$), and a commensurate thick-barrier diffuse constriction ($L_{\mathrm{neck}}=0.5W$, $|x|\le 0.25W$, $|y|\ge 0.5W$, $p=0$) across $W/\ell_N \in [0, 15]$ (24/24 cases, 0 violations). Rigorous continuum finite-domain Theorem~\ref{thm:superballistic}(1) lower bounds are computed via a $C^1$-conforming Bogner--Fox--Schmit (BFS) bicubic Hermite streamfunction finite element on a $72\times 72$ graded mesh with exact $4\times 4$ Gauss--Legendre integration, increasing monotonically under refinement $24^2\to 48^2\to 72^2$ ($1.0912\le 1.1006\le 1.1025$ for $p=1$ slit; $1.0910\le 1.1003\le 1.1023$ for $p=0$ slit; $0.9222\le 0.9323\le 0.9365$ for the thick-barrier constriction). Superballistic conductance reaches $3.69\,G_{\mathrm{bal}}^{\mathrm{2D}}$ for both $p=1$ and $p=0$ slits and $3.14\,G_{\mathrm{bal}}^{\mathrm{2D}}$ for the thick-barrier constriction at $W/\ell_N=15$, bounded strictly from below by the conforming $C^1$ BFS continuum dual bound ($1.102 \le 1.174$ for $p=1$; $1.102 \le 1.174$ for $p=0$; $0.936 \le 1.000$ for the thick-barrier constriction) and from above on the finite $6W\times 6W$ box by the exact Theorem~\ref{thm:matthiessen} contact ceiling $G_{\mathrm{Thm\,2}} = 6/\pi \le 1.910$ ($6.0\,G_{\mathrm{bal}}^{\mathrm{2D}}$); note that the $6W\times 6W$ finite-reservoir box ($G=1.174$ at $W/\ell_N=15$) is distinct from the infinite-reservoir slit ($G_{\mathrm{Stokes}}^{\mathrm{2D}} = 2.945$ at $W/\ell_N=15$), and both infinite-reservoir ceilings~\eqref{eq:2d-slit} ($3.613$ plotted for reference) and~\eqref{eq:3d-orifice} are verified analytically and symbolically rather than by unbounded-domain or 3D kinetic simulations. Commensurate grid refinement from $(N_x,N_y,N_\theta)=(96,96,32)$ to $(144,144,48)$ at $W/\ell_N=15$ shifts conductance by only $0.014\%$ for the slits ($1.1739 \to 1.1741$ for $p=1$; $1.1744 \to 1.1745$ for $p=0$) and $0.046\%$ for the thick-barrier constriction ($0.9998 \to 1.0003$). Crucially, specular ($p=1$) and diffuse ($p=0$) slit conductances agree identically ($0\%$) at $W/\ell_N=0$, peak at $0.42\%$ ($W/\ell_N=0.5$), and then decrease monotonically with $W/\ell_N$ to $0.039\%$ at $W/\ell_N=15$ (identical on the $144^2$ grid; $>700\times$ above the $5.4\times 10^{-7}$ conservation error on the production $96^2$ grid and $12.4\times$ above the $3.1\times 10^{-5}$ conservation error on the $144^2$ refinement grid), consistent with the zero-deviatoric-wall-stress mechanism proved in Step~3.3.
+\item \emph{Hexagonal $D_{6h}$ Fermi surfaces and pure three-phonon Peierls crystals (Fig.~\ref{fig:anisotropic}):} For a hexagonally warped ($D_{6h}$, weakly six-lobed) Fermi contour $k_F(\phi) = 1 + \delta_6\cos(6(\phi-\theta_0))$ ($\delta_6=0.075$, representative of hexagonal warping in $\mathrm{PdCoO}_2$, solved with grazing-clustered Gauss--Legendre angular quadrature $N_\phi=256/384$ converged to $<4\times 10^{-8}$) at orientations $\theta_0 \in \{0^\circ, 15^\circ, 30^\circ\}$, the exact BTE exhibits strong six-fold orientation dependence in the quasi-ballistic and transitional regimes ($G = 1.191, 1.272, 1.368$ at $W/\ell_N=5$) that is bracketed tightly by the Stokes--Navier dual bound (Theorems~\ref{thm:superballistic}(1), \ref{thm:anisotropic}(1)) and the complementary shear-stress primal bound~\eqref{eq:aniso-primal-cr0} (Theorem~\ref{thm:complementary}(1), Remark~\ref{rem:aniso-primal}). For a genuinely non-RTA 3-branch ($\mathrm{TA}_2, \mathrm{TA}_1, \mathrm{LA}$) 100\% pure three-phonon Peierls collision operator (zero Callaway relaxation; $18$ wavevectors from the first 3 hexagonal stars $|\bq|^2\in\{1,3,4\}$ inside the open first BZ of $|\bm{G}|=5$ rotated $11^\circ$ $\times$ 3 acoustic branches = $54$ modes with sound speeds $c=(0.7,1.4,2.1)$, smooth Born--von K\'arm\'an softened dispersion $\tilde\omega(q)=aq-bq^3+dq^5$ interpolating $(1.0,1.5,2.0)$ at $q=(1,\sqrt{3},2)$, exact $\bv_s=\nabla_{\bq}\omega_s$, normalized Bose--Einstein heat-capacity measure $d\mu=c_\alpha$, $132$ exact Normal triads yielding $\dim\ker\calC_N=3$ identically, and $30$ exact Umklapp triads yielding $\dim\ker(\calC_N+\calC_U)=1$ identically, with per-triad energy/momentum conservation errors $\le 4\times 10^{-15}$ and full-matrix operator nullspace residuals $\|\calC\mathbf{1}\|_\infty \le 5.2\times 10^{-14}$ and $\|\calC_N\tilde\bq\|_\infty \le 1.5\times 10^{-14}$), the pure-triad collision matrix in the temperature-shift units of Section~\ref{sec:setup} contains $228$ ($\gamma_U=0$) and $252$ ($\gamma_U=0.5$) strictly positive off-diagonal entries ($\max_{i\neq j} C_{ij} = 3.99$ at $\gamma_N=20$, violating the $M$-matrix / $L^\infty$ maximum-principle criterion with zero relaxation-time admixture), and the complementary dual/primal sandwich (Theorems~\ref{thm:complementary}(1), \ref{thm:superballistic}(1), \ref{thm:anisotropic}(2), and Eqs.~\eqref{eq:aniso-primal-cr0}--\eqref{eq:aniso-primal-crpos}) holds across all 9 normal/umklapp combinations ($1.342 \le 1.861 \le 4.325$ at $\gamma_N=20,\gamma_U=0$; $0.924 \le 1.111 \le 1.598$ at $\gamma_N=20,\gamma_U=0.5$).
+\item \emph{Giant viscous negative magnetoresistance and sign-reversing inhomogeneous $B_z(y)$ (Fig.~\ref{fig:magnetic}a):} In a diffuse 2D strip ($W=1$, $W/\ell_N=10, \gamma_R=0$), sweeping $\omega_c/\gamma_N$ from $0$ to $10$ increases conductance by a factor of $281\times$ ($2.331 \to 656.06$; note the $0.015\%$ difference between Suite~4A's uniform Fourier grid $2.3312$ and Suite~1A's Gauss--Legendre grid $2.3316$ at $B=0$). Remarkably, the naive no-slip viscous formula $\frac{\gamma_2 W^3}{6}[1+(2\omega_c/\gamma_2)^2]$ \emph{overshoots} the exact BTE for all sampled $\omega_c/\gamma_N \ge 1$ ($8.333 > 8.305$ at $\omega_c/\gamma_N=1$; $668.33 > 656.06$ at $\omega_c/\gamma_N=10$), demonstrating why the finite-size magneto-Knudsen denominator in Theorem~\ref{thm:magnetic}(4a) is physically essential to maintain a true lower bound. In Table~\ref{tab:geom_mag} and Fig.~\ref{fig:magnetic}a, evaluating Theorem~\ref{thm:magnetic}(3) over $K=12$ even/odd spatial polynomials for $(u^-, w^+)$ tightens the one-parameter closed-form lower bound~\eqref{eq:strip-mr} cleanly across the sweep (at $\omega_c/\gamma_N=2$: $22.74 \to 25.12 \le 27.16 \le 29.07$; at $\omega_c/\gamma_N=10$: $514.43 \to 573.94 \le 656.06 \le 669.07$). Under sign-reversing inhomogeneous fields $B_z(y) = B_0(1 + \alpha\cos(2\pi y/W))$ ($\alpha = 1.5$), Theorem~\ref{thm:magnetic} brackets the exact BTE cleanly ($24.577 \le 28.677 \le 30.728$ at $B_0=30$) and confirms finite-geometry Onsager--Casimir reciprocity to $< 8.0\times 10^{-7}$ for uniform fields and $< 6.6\times 10^{-9}$ for sign-reversing inhomogeneous fields.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_corbino_slits.pdf}
+\caption{Superballistic finite-geometry ceilings (Suites~2A--2B, 56/56 cases, 0 violations). (a) 2D Corbino disk ($B=0$) starting at exact ballistic $G/G_{\mathrm{Sh}}(r_1)=1.000000$ and approaching the universal Theorem~\ref{thm:matthiessen} ceiling $2 G_{\mathrm{Sh}}(r_1)/(1+r_1/r_2) \to 2 G_{\mathrm{Sh}}(r_1)$, with our clean-limit ($\gamma_R=0$) BTE solution at the $T=140\,\mathrm{K}$ parameters of Kumar \textit{et al.}~\cite{Kumar2022} marked. (b) Direct 2D $(x,y,\theta)$ spatial--angular BTE on a $6W\times 6W$ box (restarted GMRES, residual $\le 1.5\times 10^{-8}$) for specular slits ($p=1$), diffuse slits ($p=0$), and a commensurate thick-barrier constriction ($L_{\mathrm{neck}}=0.5W, p=0$): specular and diffuse slits agree to $<0.42\%$ ($0.039\%$ at $W/\ell_N=15$) up to $3.69\,G_{\mathrm{bal}}$, bounded strictly below by the $C^1$-conforming BFS continuum dual bound (Theorem~\ref{thm:superballistic}(1)) and above by the Theorem~\ref{thm:matthiessen} box ceiling ($6.0\,G_{\mathrm{bal}}$), with the infinite-slit Theorem~\ref{thm:superballistic}(2) ceiling plotted for reference.}
+\label{fig:corbino_slits}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_anisotropic_phonon.pdf}
+\caption{Anisotropic Fermi surfaces, pure non-$M$-matrix three-phonon crystals, and 2D tomographic transport (Theorems~\ref{thm:complementary}, \ref{thm:superballistic}(1), and~\ref{thm:anisotropic}, with primal upper bounds from~\eqref{eq:tomographic-ub} and Remark~\ref{rem:aniso-primal}). (a) Hexagonal $D_{6h}$ $\mathrm{PdCoO}_2$ channel resistivity sandwich ($\delta_6=0.075, \ell_{\mathrm{MC}}/\ell_{\mathrm{MR}}=0.1$) across $\ell_{\mathrm{MR}}/W \in [0.31, 25]$. (b) Pure three-branch three-phonon Peierls BTE (zero Callaway relaxation; $228$ strictly positive pure-triad off-diagonal entries at $\gamma_U=0$, violating the $L^\infty$ maximum principle). (c) Two-dimensional tomographic odd--even strip ($\gamma_2=20$): the 2-mode bounds~\eqref{eq:tomographic}--\eqref{eq:tomographic-ub} close the gap from $70\%$ (1-mode) to $1.2\%$ at $\gamma_3/\gamma_2=0.005$.}
+\label{fig:anisotropic}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_magnetic_corbino.pdf}
+\caption{Magnetic-field Cherkaiev--Gibiansky bounds (Theorem~\ref{thm:magnetic}). (a) Giant $281\times$ viscous negative magnetoresistance in a diffuse 2D strip ($W/\ell_N=10$): naive no-slip Stokes overshoots the exact BTE for all sampled $\omega_c/\gamma_N \ge 1$, whereas Theorem~\ref{thm:magnetic}(3)--(4a) ($K=12$ polynomial dual lower bound and primal upper bound~\eqref{eq:strip-mr}) brackets the exact solution strictly. (b) Corbino positive magnetoresistance $R_{\mathrm{Corbino}}(B)$ bounded from below by the viscosity-independent $B^2$ law~\eqref{eq:corbino-mr} across $r_2/r_1 \in \{5, 10\}$.}
+\label{fig:magnetic}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Selected direct kinetic benchmarks for Corbino disks ($B=0, B\neq 0$), 2D spatial--angular slits/constriction, hexagonal $D_{6h}$ Fermi surfaces, pure 3-branch non-RTA 3-phonon crystals (zero Callaway relaxation; violating $M$-matrix / maximum principle), and homogeneous/inhomogeneous magnetic strips (Theorems~\ref{thm:matthiessen}, \ref{thm:superballistic}, \ref{thm:anisotropic}, and~\ref{thm:magnetic}; 109/109 cases pass with 0 violations). Bounds rounded outward.}
+\label{tab:geom_mag}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}llccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+System / Suite & Parameters & Lower & Exact & Upper & Notes \\
+\midrule
+Corbino $B=0$ ($G/G_{\mathrm{Sh}}$) & $r_2/r_1=5,\; r_1/\ell_N=30$ & 1.518 & 1.582 & 1.667 & Thm.~\ref{thm:matthiessen} ceiling \\
+Corbino $B=0$ ($G/G_{\mathrm{Sh}}$) & $r_2/r_1=20,\; r_1/\ell_N=40$ & 1.738 & 1.810 & 1.905 & $\to 2 G_{\mathrm{Sh}}(r_1)$ \\
+Corbino $B\neq 0$ ($R(B)$) & $r_2/r_1=5,\; r_1/\ell_N=10,\; \omega_c=1$ & 1.157$^{\ast}$ & 23.98 & --- & Thm.~\ref{thm:matthiessen}: $0.300$ \\
+Corbino $B\neq 0$ ($R(B)$) & $r_2/r_1=10,\; r_1/\ell_N=10,\; \omega_c=5$ & 46.17$^{\ast}$ & 6247.5 & --- & Onsager $4.0\times 10^{-9}$ \\
+\midrule
+2D Slit ($p=1$, spec.) & $W/\ell_N=15,\; 6W\times 6W$ box & 1.102 & 1.174 & 1.910$^{\ddagger}$ & $3.69\,G_{\mathrm{bal}}^{\mathrm{2D}}$ ($C^1$ BFS LB) \\
+2D Slit ($p=0$, diff.) & $W/\ell_N=15,\; 6W\times 6W$ box & 1.102 & 1.174 & 1.910$^{\ddagger}$ & $3.69\,G_{\mathrm{bal}}^{\mathrm{2D}}$ ($0.04\%$ vs $p=1$) \\
+2D Thick Constr. ($p=0$) & $L_{\mathrm{neck}}=0.5W,\; W/\ell_N=15$ & 0.936 & 1.000 & 1.910$^{\ddagger}$ & $3.14\,G_{\mathrm{bal}}^{\mathrm{2D}}$ ($C^1$ BFS LB) \\
+\midrule
+Hex.\ $D_{6h}$ FS ($W=1$) & $\delta_6=0.075,\; \theta_0=0^\circ,\; W/\ell_N=5$ & 1.115 & 1.191 & 1.261 & Facet $\bv\perp$ wall (Rem.~\ref{rem:aniso-primal}) \\
+Hex.\ $D_{6h}$ FS ($W=1$) & $\delta_6=0.075,\; \theta_0=30^\circ,\; W/\ell_N=5$ & 1.195 & 1.368 & 1.482 & Facet $\bv\parallel$ wall (Rem.~\ref{rem:aniso-primal}) \\
+3-Branch 3-Phonon & $\gamma_N=20,\; \gamma_U=0$ (pure triads) & 1.342 & 1.861 & 4.325 & $228$ pos.\ off-diag.\ (Rem.~\ref{rem:aniso-primal}) \\
+3-Branch 3-Phonon & $\gamma_N=20,\; \gamma_U=0.5$ (pure triads) & 0.924 & 1.111 & 1.598 & Non-$M$-matrix ($252$ pos.) \\
+\midrule
+Strip Uniform $B$ & $W/\ell_N=10,\; \omega_c/\gamma_N=2,\; p=0$ & 25.12$^{\S}$ & 27.16 & 29.07 & Naive Stokes $28.33$ \\
+Strip Uniform $B$ & $W/\ell_N=10,\; \omega_c/\gamma_N=10,\; p=0$ & 573.94$^{\S}$ & 656.06 & 669.07 & $281\times$ neg.\ MR \\
+Strip Inhom.\ $B_z(y)$ & $B_0=15,\; \alpha=1.5,\; W/\ell_N=10$ & 7.836 & 8.734 & 9.479 & Onsager $2.5\times 10^{-10}$ \\
+Strip Inhom.\ $B_z(y)$ & $B_0=30,\; \alpha=1.5,\; W/\ell_N=10$ & 24.577 & 28.677 & 30.728 & Onsager $6.6\times 10^{-9}$ \\
+\bottomrule
+\end{tabularx}
+\smallskip\\
+\footnotesize{$^{\ast}$Viscosity-independent positive $B^2$ resistance lower bound from Theorem~\ref{thm:magnetic}(4b), Eq.~\eqref{eq:corbino-mr}. $^{\ddagger}$Rigorous Theorem~\ref{thm:matthiessen} box contact ceiling $6/\pi \le 1.910$ on the $6W\times 6W$ domain (infinite-reservoir flat-slit ceiling~\eqref{eq:2d-slit} is $3.613$ for reference). $^{\S}$Variational $K=12$ polynomial dual bound of Theorem~\ref{thm:magnetic}(3) (1-parameter closed-form Eq.~\eqref{eq:strip-mr} gives $22.74$ at $\omega_c/\gamma_N=2$ and $514.43$ at $\omega_c/\gamma_N=10$).}
+\end{table}
+
+\FloatBarrier
+\section{Comparison with Published Solid-State Experiments}
+\label{sec:experiments}
+
+We compare Theorems~\ref{thm:complementary}--\ref{thm:magnetic} with five landmark experimental platforms spanning monolayer graphene constrictions and Corbino disks, ultraclean $\mathrm{PdCoO}_2$, thin graphite, and GaAs two-dimensional electron gases. Published device dimensions, carrier densities, mean free paths, and transport values for Refs.~\cite{KrishnaKumar2017,Kumar2022,Moll2016,Machida2020} are verified directly against the primary journal articles, while Ref.~\cite{Molenkamp1994} provides qualitative crossover context; Table~\ref{tab:experiments} maps each system to its covering theorem and explicitly labels each comparison as a strict \emph{limit}, a quantitative \emph{estimate}, or a \emph{scale} crossover.
+
+\begin{table}[t]
+\centering
+\caption{Comparison with five published solid-state hydrodynamic transport experiments. Each comparison is labeled by its exact relationship to our theorems (\emph{limit}: rigorous inequality satisfied by measured data; \emph{estimate}: quantitative two-sided bracket using measured or representative model mean free paths; \emph{scale}: qualitative crossover scaling context).}
+\label{tab:experiments}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}llll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Experiment & Geometry & Law & Label & Benchmark Result \\
+\midrule
+Krishna Kumar \textit{et al.}~\cite{KrishnaKumar2017} & Graphene PC & Thm.~\ref{thm:superballistic}(1--2) & \emph{estimate + scale} & $T=100\,$K, $n=10^{12}\,\mathrm{cm}^{-2}$, $\ell_{ee}=0.64\,\mu$m: $G_{\mathrm{Stokes}}/G_{\mathrm{bal}}\ge 0.48$ ($w=0.5\,\mu$m) to $1.15$ ($w=1.2\,\mu$m); observed $>15\%$ superballistic excess is compatible with~\eqref{eq:2d-slit}. \\
+Kumar \textit{et al.}~\cite{Kumar2022} & Graphene Corbino & Thms.~\ref{thm:matthiessen}, \ref{thm:superballistic} & \emph{limit + est.} & $r_{\mathrm{in}}=2\,\mu$m, $r_{\mathrm{out}}=9\,\mu$m ($R_{\mathrm{Sh}}^{\mathrm{in}}=13.57\,\Omega$ CODATA; $13.67\,\Omega$ SI): at $6\,$K, $R_{\mathrm{meas}}=19.5\,\Omega > R_{\mathrm{Thm\,2}}=8.94\,\Omega$; at $140\,$K (clean bulk), $G/G_{\mathrm{Sh}}^{\mathrm{in}}\in[1.166, 1.637]$ (exact $1.325$). \\
+Moll \textit{et al.}~\cite{Moll2016} & $\mathrm{PdCoO}_2$ strips & Thms.~\ref{thm:complementary}, \ref{thm:matthiessen}, \ref{thm:anisotropic} & \emph{limit + est.} & $T=2\,$K, $\ell_{\mathrm{MR}}=18.5\,\mu$m, $W\in[0.74,60]\,\mu$m: $\rho(W)/\rho_0 \ge 1$ everywhere; exact $D_{6h}$ bounds (representative model $\ell_{\mathrm{MC}}/\ell_{\mathrm{MR}}=0.1$, $\delta_6=0.075$) bracket $\rho/\rho_0$ across $W$. \\
+Machida \textit{et al.}~\cite{Machida2020} & Graphite bars & Thms.~\ref{thm:matthiessen}, \ref{thm:anisotropic}(2) & \emph{scale + limit} & Six bars ($w=0.35\,$mm, $t=8.5$--$580\,\mu$m): qualitative context for $10$--$20\,$K non-RTA 3-phonon Poiseuille window; $300\,$K $\kappa(t)$ rise is a bulk phase-space effect, not boundary drag. \\
+Molenkamp \& de Jong~\cite{Molenkamp1994} & GaAs 2DEG wire & Thms.~\ref{thm:complementary}, \ref{thm:superballistic}(3) & \emph{scale} & $W=4\,\mu$m, $T_L=1.8\,$K (qualitative context): two-sided strip bounds capture non-monotonic Knudsen peak ($W/\ell_{ee}\approx 0.65$) and Gurzhi resistance drop. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\medskip\noindent\textbf{1. Graphene point-contact constrictions (Krishna Kumar \textit{et al.}, 2017~\cite{KrishnaKumar2017}).}
+For hBN-encapsulated monolayer graphene ($v_F = 1.0\times 10^6\,\mathrm{m\,s}^{-1}$, $g=4$) at $T = 100\,\mathrm{K}$ and carrier density $n = 1.0\times 10^{12}\,\mathrm{cm}^{-2}$, Krishna Kumar \textit{et al.} extract kinematic viscosity $\nu = 0.16\,\mathrm{m}^2\,\mathrm{s}^{-1}$, corresponding to $\ell_{ee} = 4\nu/v_F = 0.64\,\mu\mathrm{m}$ across constriction widths $w \in [0.1, 1.2]\,\mu\mathrm{m}$. At $w = 0.5\,\mu\mathrm{m}$ ($w/\ell_{ee} = 0.78$), the ideal ballistic Sharvin conductance is $G_{\mathrm{bal}} = \frac{4e^2}{h}\frac{\sqrt{\pi n}\,w}{\pi} = 4.371\,\mathrm{mS}$ ($R_{\mathrm{bal}} = 228.8\,\Omega$), and the clean-limit ($\calC_R=0$) no-slip Hasimoto lower bound is $G_{\mathrm{Stokes}} = \frac{\pi^2}{16}(w/\ell_{ee})G_{\mathrm{bal}} \ge 2.106\,\mathrm{mS}$ ($0.481\,G_{\mathrm{bal}}$, rising to $1.156\,G_{\mathrm{bal}}$ at $w = 1.2\,\mu\mathrm{m}$). For $\gamma_3=\gamma_2$, Eq.~\eqref{eq:2d-slit} yields an upper bound of $3.82\,G_{\mathrm{bal}}$ at $w=0.5\,\mu\mathrm{m}$ ($3.77\,G_{\mathrm{bal}}$ at $w=1.2\,\mu\mathrm{m}$); the observed $>15\%$ superballistic excess below $100$--$150\,\mathrm{K}$ (after the published finite-reservoir Ohmic contact subtraction $R_C = b\rho_{xx}$, $b\in[2,5]$) is fully compatible with this exact 2D slit sandwich.
+
+\medskip\noindent\textbf{2. Graphene Corbino disk (Kumar \textit{et al.}, 2022~\cite{Kumar2022}).}
+In an hBN-encapsulated graphene Corbino annulus with $r_{\mathrm{in}} = 2\,\mu\mathrm{m}$ and $r_{\mathrm{out}} = 9\,\mu\mathrm{m}$ ($r_{\mathrm{out}}/r_{\mathrm{in}} = 4.5$), at the $T = 6\,\mathrm{K}$ ballistic benchmark ($n = 4.5\times 10^{11}\,\mathrm{cm}^{-2}$, $\ell_{\mathrm{MR}} = 40\,\mu\mathrm{m}$), the zero-temperature CODATA inner Sharvin resistance is $R_{\mathrm{Sh}}^{\mathrm{in}} = 13.57\,\Omega$ (vs.\ $13.67\,\Omega$ thermally broadened in the Supplementary Information of Ref.~\cite{Kumar2022}, matching their reported $19.5/13.67 = 1.43 \approx 1.42$). Theorem~\ref{thm:matthiessen} sets an unconditional resistance floor $R_{\mathrm{Thm\,2}} = \frac{1}{2}R_{\mathrm{Sh}}^{\mathrm{in}} + \frac{1}{2}R_{\mathrm{Sh}}^{\mathrm{out}} + R_{\mathrm{Ohm}} = 8.94\,\Omega$ ($0.658\,R_{\mathrm{Sh}}^{\mathrm{in}}$); the measured two-probe resistance $R_{\mathrm{tot}} = 19.5\,\Omega$ obeys this floor strictly, with the excess accounted for by the fitted contact transparency ($T_{\mathrm{in}}\sim 0.75$) and ballistic bulk drop. At $T = 140\,\mathrm{K}$ ($\ell_{\mathrm{MR}} = 4.35\,\mu\mathrm{m}$, $\ell_{ee} = 1.3\,\mu\mathrm{m}$, so $r_{\mathrm{in}}/\ell_{ee} = 1.54$ and $r_{\mathrm{in}}/\ell_{\mathrm{MR}} = 0.46$), Theorem~\ref{thm:matthiessen} and Theorem~\ref{thm:superballistic}(1) bracket the dimensionless total conductance in $G/G_{\mathrm{Sh}}^{\mathrm{in}} \in [0.798, 0.952]$ (exact BTE $0.852$) and the clean-limit ($\ell_{\mathrm{MR}}\to\infty$) conductance in $[1.166, 1.637]$ (exact BTE $1.325$), consistent with the scanning-SET observation of suppressed bulk Landauer--Sharvin drops~\cite{Kumar2022,Stern2022} and remaining qualitatively consistent with the observed positive $\sim B^2$ magnetoresistance for $B \in [0, 30]\,\mathrm{mT}$ (Theorem~\ref{thm:magnetic}(4b)).
+
+\medskip\noindent\textbf{3. Ultraclean hexagonal $\mathrm{PdCoO}_2$ microchannels (Moll \textit{et al.}, 2016~\cite{Moll2016}).}
+In FIB-etched $\mathrm{PdCoO}_2$ channels ($W \in [0.7, 60]\,\mu\mathrm{m}$, $T = 2\,\mathrm{K}$, $\rho_0 = 8.5 \pm 0.6\,\mathrm{n}\Omega\,\mathrm{cm}$, $\ell_{\mathrm{MR}} = 18.5 \pm 1.5\,\mu\mathrm{m}$, $0.3 \le \ell_{\mathrm{MR}}/W \le 26$), Moll \textit{et al.} reported $\rho/\rho_0 > 15.5$ at $\ell_{\mathrm{MR}}/W = 25$ ($W = 0.74\,\mu\mathrm{m}$, $>50\%$ above isotropic ballistic theory $10.3$) and emphasized that imprecise viscosity bounds ($\eta \in [3\times 10^{-4}, 6\times 10^{-3}]\,\mathrm{kg\,m}^{-1}\mathrm{s}^{-1}$, bracketing water) were \emph{``an issue of theory, not experiment.''} Theorem~\ref{thm:matthiessen} enforces $\rho(W)/\rho_0 \ge 1$ unconditionally, and Theorems~\ref{thm:complementary}(1), \ref{thm:superballistic}(1), and~\ref{thm:anisotropic}(1) (via Remark~\ref{rem:aniso-primal}) supply exact orientation-resolved two-sided bounds for the hexagonally warped $D_{6h}$ contour ($\delta_6 = 0.075$, $\ell_{\mathrm{MC}}/\ell_{\mathrm{MR}} = 0.1$): across $W = 60, 20, 6.0, 2.0, 0.74\,\mu\mathrm{m}$ at $\theta_0=0^\circ$ (facet velocity $\bv\perp$ wall), the sandwich brackets $\rho/\rho_0$ in $[1.18, 1.21]$, $[1.41, 1.47]$, $[2.58, 2.99]$, $[5.60, 9.23]$, and $[8.97, 26.94]$ (exact $1.194, 1.429, 2.766, 7.605, 19.93$), whereas at $\theta_0=30^\circ$ (facet velocity $\bv\parallel$ wall, $W=0.74\,\mu\mathrm{m}$) the ballistic ratio drops to $8.26$ and momentum-conserving scattering raises exact $\rho/\rho_0$ by $47\%$ to $12.11 \in [5.79, 23.54]$.
+
+\medskip\noindent\textbf{4. Thin HOPG graphite bars (Machida \textit{et al.}, 2020~\cite{Machida2020}).}
+Machida \textit{et al.} measured six cleaved graphite bars of constant in-plane width $w = 0.35\,\mathrm{mm}$ and thicknesses $t \in \{580, 350, 240, 120, 65, 8.5\}\,\mu\mathrm{m}$, observing both a $10$--$20\,\mathrm{K}$ Poiseuille window (where $\kappa$ evolves faster than heat capacity $C$) and ultrahigh room-temperature conductivity $\kappa \approx 4300\,\mathrm{W\,m}^{-1}\mathrm{K}^{-1}$ at $t = 8.5\,\mu\mathrm{m}$. As qualitative mechanism context (without fitting a microscopic graphite dispersion), the $10$--$20\,\mathrm{K}$ in-plane hydrodynamic crossover across $w = 0.35\,\mathrm{mm}$ lies within the scope of our multi-branch non-RTA three-phonon Theorem~\ref{thm:anisotropic}(2) (without assuming an $M$-matrix or single relaxation time; invoking Theorem~\ref{thm:superballistic}(1) for layered/2D flexural ZA modes requires the infrared integrability $\tilde\bq\in L^2(\calA,d\mu;\R^d)\cap D(\calC_U^{1/2})$ of Theorem~\ref{thm:anisotropic}(2), automatically satisfied in 3D graphite where interlayer coupling restores linear acoustic dispersion as $\bq\to\bm{0}$), whereas the $300\,\mathrm{K}$ increase of $\kappa$ with decreasing thickness $t$ reflects a thickness-dependent modification of bulk phonon/umklapp scattering phase space rather than in-plane Poiseuille boundary drag (which strictly satisfies $\kappa_{\mathrm{eff}}(w) \le \kappa_{\mathrm{bulk}}$ at fixed bulk collision operator by Theorem~\ref{thm:matthiessen}).
+
+\medskip\noindent\textbf{5. Current-heated GaAs 2DEG wire (Molenkamp \& de Jong, 1994~\cite{Molenkamp1994,deJongMolenkamp1995}).}
+In an electrostatically defined $W = 4\,\mu\mathrm{m}$ wire in an (Al,Ga)As 2DEG at $T_L = 1.8\,\mathrm{K}$, current heating sweeps $W/\ell_{ee}$ continuously at weak momentum relaxation. Evaluating our exact 2D strip bounds (Theorems~\ref{thm:complementary} and~\ref{thm:superballistic}(3)) on a representative clean-wire model ($W/\ell_{\mathrm{MR}} = 0.1$) reproduces the qualitative non-monotonic differential resistance observed experimentally: an initial Knudsen rise peaking near $W/\ell_{ee} \approx 0.65$ ($R \in [1.211, 1.602]$, exact $1.247$) followed by the Gurzhi--Poiseuille resistance decrease ($R \in [0.633, 0.662]$, exact $0.646$ at $W/\ell_{ee} = 10$).
+
+\FloatBarrier
+\section{Scope, Edge Cases, and Open Questions}
+\label{sec:scope}
+
+The theorems proved above are exact within the steady linearized semiclassical Boltzmann--Peierls framework under hypotheses (H1)--(H5):
+\begin{itemize}
+\item \emph{Zero wall-symmetry assumption for diffuse boundaries:} Purely diffuse walls ($p=0$) require no crystal reflection symmetry $R_{\bn}$; reflection symmetry across the local tangent plane is invoked strictly on partially specular segments ($p(\bx) > 0$).
+\item \emph{Time-reversal symmetry vs.\ spatial inversion:} Only equilibrium time-reversal symmetry $\varepsilon(-\bk,\sigma)=\varepsilon(\bk,-\sigma)$ is required, covering non-centrosymmetric crystals; spontaneously time-reversal-breaking ferromagnets with intrinsic zero-field anomalous Hall currents lie outside (H2).
+\item \emph{Edge cases:} In $d=1$ ($\Gamma_W=\emptyset$), Theorem~\ref{thm:matthiessen} becomes exact equality for single-speed wires whenever $v$ is an eigenvector of $\calC_-$ (in particular, any single-channel two-point wire for every $\calC_R\ge 0$) and for multi-speed ballistic ($\calC=0$) wires; if $\Gamma_H$ and $\Gamma_C$ lie in disconnected components ($G=0$), Theorem~\ref{thm:complementary} remains valid with $I[u^-]=0$ and Theorem~\ref{thm:matthiessen} is restricted to $G>0$; as $\bB\to\bm{0}$, Theorem~\ref{thm:magnetic} reduces identically to Theorem~\ref{thm:complementary}; if energy is conserved alongside charge ($\dim\ker\calC_+\ge 2$), Theorems~\ref{thm:complementary}--\ref{thm:magnetic} hold with $\tau_{ij}$ projected onto $(\ker\calC_+)^\perp$ and, in Theorem~\ref{thm:superballistic}(1), the admissibility constraint $\langle\chi, v_i k_j\rangle\partial_i u_j = 0$ a.e.\ enforced for every additional invariant $\chi\in\ker\calC_+$.
+\item \emph{Physical boundaries:} Nonlinear hot-electron heating, phase-coherent quantum localization beyond semiclassical Landauer--Sharvin mode counting, and non-quasiparticle strongly correlated regimes lacking a kinetic description are outside scope.
+\end{itemize}
+
+\begin{openquestion}[Sharp Optimal Constant in the 2D Slit and 3D Orifice Ceilings]
+\label{oq:slit-constant}
+For rotationally invariant $\calC$, Theorem~\ref{thm:superballistic}(2) proves $G_{\mathrm{slit}}^{\mathrm{2D}} \le G_{\mathrm{Stokes}}^{\mathrm{2D}} + \frac{\pi^2}{2\sqrt{6}}\sqrt{\gamma_2/\gamma_3}\,G_{\mathrm{bal}}^{\mathrm{2D}} + O(\gamma_3^{-1})$ and $G_{\mathrm{orifice}}^{\mathrm{3D}} \le G_{\mathrm{Sampson}}^{\mathrm{3D}} + \frac{32\sqrt{105}}{63\pi}\sqrt{\gamma_2/\gamma_3}\,G_{\mathrm{bal}}^{\mathrm{3D}} + \frac{16 a}{21\gamma_3}$ across all $p(\bx)\in[0,1]$. What are the sharp universal constants $c_{\mathrm{2D}}^* \le \frac{\pi^2}{2\sqrt{6}}$ and $c_{\mathrm{3D}}^* \le \frac{32\sqrt{105}}{63\pi}$ attained by the exact kinetic boundary layer around the slit or orifice rim?
+\end{openquestion}
+
+\begin{openquestion}[Multi-Terminal Nonlocal Resistance and Vortex Backflow Bounds]
+\label{oq:multiterminal}
+Can the complementary functionals $\calJ_{\bB}$ and $\calD_{\bB}$ of Theorem~\ref{thm:magnetic} be extended to multi-terminal ($N \ge 4$) conductance matrices $G_{ij}(\bB)$ to yield exact universal lower bounds on negative vicinity resistance~\cite{Bandurin2016,LevitovFalkovich2016} and exact bounds on Hall-viscosity voltage drops~\cite{Berdyugin2019} in arbitrary bounded geometries?
+\end{openquestion}
+
+\begin{openquestion}[Finite-Frequency AC Optical and Viscoelastic Conductance Bounds]
+\label{oq:ac-response}
+For time-harmonic driving at frequency $\omega > 0$, the term $-i\omega f$ acts as a skew-Hermitian shift analogous to $\calL_B$. Does a Cherkaiev--Gibiansky complexification of Theorem~\ref{thm:magnetic} yield complementary bounds on the real and imaginary parts of the finite-frequency conductance $G(\omega,\bB)$ across the collisionless-to-hydrodynamic crossover?
+\end{openquestion}
+
+\begin{openquestion}[Spontaneous Time-Reversal-Breaking and Berry-Curvature Transport]
+\label{oq:berry}
+How do Theorems~\ref{thm:complementary}--\ref{thm:magnetic} generalize when intrinsic Berry curvature and anomalous velocity $\dot{\bm{r}} = \bv_{\bk} + \dot{\bk}\times\bm{\Omega}_{\bk}$ break equilibrium time-reversal symmetry at $\bB=\bm{0}$?
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Casimir1938}
+H.~B.~G.~Casimir,
+``Note on the conduction of heat in crystals,''
+\textit{Physica} \textbf{5}, 495--500 (1938),
+\href{https://doi.org/10.1016/S0031-8914(38)80162-2}{doi:10.1016/S0031-8914(38)80162-2}
+
+\bibitem{Landauer1957}
+R.~Landauer,
+``Spatial variation of currents and fields due to localized scatterers in metallic conduction,''
+\textit{IBM J. Res. Dev.} \textbf{1}, 223--231 (1957),
+\href{https://doi.org/10.1147/rd.13.0223}{doi:10.1147/rd.13.0223}
+
+\bibitem{Sharvin1965}
+Yu.~V.~Sharvin,
+``A possible method for studying Fermi surfaces,''
+\textit{Sov. Phys. JETP} \textbf{21}, 655--656 (1965).
+
+\bibitem{Peierls1929}
+R.~Peierls,
+``Zur kinetischen Theorie der W\"armeleitung in Kristallen,''
+\textit{Ann. Phys.} \textbf{395}, 1055--1101 (1929),
+\href{https://doi.org/10.1002/andp.19293950803}{doi:10.1002/andp.19293950803}
+
+\bibitem{Ziman1960}
+J.~M.~Ziman,
+\textit{Electrons and Phonons: The Theory of Transport Phenomena in Solids}
+(Oxford University Press, Oxford, 1960).
+
+\bibitem{Gurzhi1963}
+R.~N.~Gurzhi,
+``Minimum of resistance in impurity-free conductors,''
+\textit{Sov. Phys. JETP} \textbf{17}, 521--522 (1963).
+
+\bibitem{Gurzhi1968}
+R.~N.~Gurzhi,
+``Hydrodynamic effects in solids at low temperature,''
+\textit{Sov. Phys. Usp.} \textbf{11}, 255--270 (1968),
+\href{https://doi.org/10.1070/PU1968v011n02ABEH003815}{doi:10.1070/PU1968v011n02ABEH003815}
+
+\bibitem{Molenkamp1994}
+L.~W.~Molenkamp and M.~J.~M.~de~Jong,
+``Electron-electron-scattering-induced size effects in a two-dimensional wire,''
+\textit{Phys. Rev. B} \textbf{49}, 5038--5041 (1994),
+\href{https://doi.org/10.1103/PhysRevB.49.5038}{doi:10.1103/PhysRevB.49.5038}
+
+\bibitem{deJongMolenkamp1995}
+M.~J.~M.~de~Jong and L.~W.~Molenkamp,
+``Hydrodynamic electron flow in high-mobility wires,''
+\textit{Phys. Rev. B} \textbf{51}, 13389--13402 (1995),
+\href{https://doi.org/10.1103/PhysRevB.51.13389}{doi:10.1103/PhysRevB.51.13389}
+
+\bibitem{NagaevAyvazyan2008}
+K.~E.~Nagaev and O.~S.~Ayvazyan,
+``Effects of electron-electron scattering in wide ballistic microcontacts,''
+\textit{Phys. Rev. Lett.} \textbf{101}, 216807 (2008),
+\href{https://doi.org/10.1103/PhysRevLett.101.216807}{doi:10.1103/PhysRevLett.101.216807}
+
+\bibitem{Tomadin2014}
+A.~Tomadin, G.~Vignale, and M.~Polini,
+``Corbino disk viscometer for 2D quantum electron liquids,''
+\textit{Phys. Rev. Lett.} \textbf{113}, 235901 (2014),
+\href{https://doi.org/10.1103/PhysRevLett.113.235901}{doi:10.1103/PhysRevLett.113.235901}
+
+\bibitem{Bandurin2016}
+D.~A.~Bandurin, I.~Torre, R.~Krishna~Kumar, M.~Ben~Shalom, A.~Tomadin, A.~Principi, G.~H.~Auton, E.~Khestanova, K.~S.~Novoselov, I.~V.~Grigorieva, L.~A.~Ponomarenko, A.~K.~Geim, and M.~Polini,
+``Negative local resistance caused by viscous electron backflow in graphene,''
+\textit{Science} \textbf{351}, 1055--1058 (2016),
+\href{https://doi.org/10.1126/science.aad0201}{doi:10.1126/science.aad0201}
+
+\bibitem{Moll2016}
+P.~J.~W.~Moll, P.~Kushwaha, N.~Nandi, B.~Schmidt, and A.~P.~Mackenzie,
+``Evidence for hydrodynamic electron flow in $\mathrm{PdCoO}_2$,''
+\textit{Science} \textbf{351}, 1061--1064 (2016),
+\href{https://doi.org/10.1126/science.aac8385}{doi:10.1126/science.aac8385}
+
+\bibitem{LevitovFalkovich2016}
+L.~Levitov and G.~Falkovich,
+``Electron viscosity, current vortices and negative nonlocal resistance in graphene,''
+\textit{Nat. Phys.} \textbf{12}, 672--676 (2016),
+\href{https://doi.org/10.1038/nphys3667}{doi:10.1038/nphys3667}
+
+\bibitem{Guo2017}
+H.~Guo, E.~Ilseven, G.~Falkovich, and L.~S.~Levitov,
+``Higher-than-ballistic conduction of viscous electron flows,''
+\textit{Proc. Natl. Acad. Sci. U.S.A.} \textbf{114}, 3068--3073 (2017),
+\href{https://doi.org/10.1073/pnas.1612181114}{doi:10.1073/pnas.1612181114}
+
+\bibitem{KrishnaKumar2017}
+R.~Krishna~Kumar, D.~A.~Bandurin, F.~M.~D.~Pellegrino, Y.~Cao, A.~Principi, H.~Guo, G.~H.~Auton, M.~Ben~Shalom, L.~A.~Ponomarenko, G.~Falkovich, K.~Watanabe, T.~Taniguchi, I.~V.~Grigorieva, L.~S.~Levitov, M.~Polini, and A.~K.~Geim,
+``Superballistic flow of viscous electron fluid through graphene constrictions,''
+\textit{Nat. Phys.} \textbf{13}, 1182--1185 (2017),
+\href{https://doi.org/10.1038/nphys4240}{doi:10.1038/nphys4240}
+
+\bibitem{Huberman2019}
+S.~Huberman, R.~A.~Duncan, K.~Chen, B.~Song, V.~Chiloyan, Z.~Ding, A.~A.~Maznev, G.~Chen, and K.~A.~Nelson,
+``Observation of second sound in graphite at temperatures above 100 K,''
+\textit{Science} \textbf{364}, 375--379 (2019),
+\href{https://doi.org/10.1126/science.aav3548}{doi:10.1126/science.aav3548}
+
+\bibitem{Machida2020}
+Y.~Machida, N.~Matsumoto, T.~Isono, and K.~Behnia,
+``Phonon hydrodynamics and ultrahigh--room-temperature thermal conductivity in thin graphite,''
+\textit{Science} \textbf{367}, 309--312 (2020),
+\href{https://doi.org/10.1126/science.aaz8043}{doi:10.1126/science.aaz8043}
+
+\bibitem{Kumar2022}
+C.~Kumar, J.~Birkbeck, J.~A.~Sulpizio, D.~Perello, T.~Taniguchi, K.~Watanabe, O.~Reuven, T.~Scaffidi, A.~Stern, A.~K.~Geim, and S.~Ilani,
+``Imaging hydrodynamic electrons flowing without Landauer--Sharvin resistance,''
+\textit{Nature} \textbf{609}, 276--281 (2022),
+\href{https://doi.org/10.1038/s41586-022-05002-7}{doi:10.1038/s41586-022-05002-7}
+
+\bibitem{Shytov2018}
+A.~Shytov, J.~F.~Kong, G.~Falkovich, and L.~Levitov,
+``Particle collisions and negative nonlocal response of ballistic electrons,''
+\textit{Phys. Rev. Lett.} \textbf{121}, 176805 (2018),
+\href{https://doi.org/10.1103/PhysRevLett.121.176805}{doi:10.1103/PhysRevLett.121.176805}
+
+\bibitem{KiselevSchmalian2019}
+E.~I.~Kiselev and J.~Schmalian,
+``Boundary conditions of viscous electron flow,''
+\textit{Phys. Rev. B} \textbf{99}, 035430 (2019),
+\href{https://doi.org/10.1103/PhysRevB.99.035430}{doi:10.1103/PhysRevB.99.035430}
+
+\bibitem{Shavit2019}
+M.~Shavit, A.~Shytov, and G.~Falkovich,
+``Freely flowing currents and electric field expulsion in viscous electronics,''
+\textit{Phys. Rev. Lett.} \textbf{123}, 026801 (2019),
+\href{https://doi.org/10.1103/PhysRevLett.123.026801}{doi:10.1103/PhysRevLett.123.026801}
+
+\bibitem{Simoncelli2020}
+M.~Simoncelli, N.~Marzari, and A.~Cepellotti,
+``Generalization of Fourier's law into viscous heat equations,''
+\textit{Phys. Rev. X} \textbf{10}, 011019 (2020),
+\href{https://doi.org/10.1103/PhysRevX.10.011019}{doi:10.1103/PhysRevX.10.011019}
+
+\bibitem{Varnavides2020}
+G.~Varnavides, A.~S.~Jermyn, P.~Anikeeva, C.~Felser, and P.~Narang,
+``Electron hydrodynamics in anisotropic materials,''
+\textit{Nat. Commun.} \textbf{11}, 4710 (2020),
+\href{https://doi.org/10.1038/s41467-020-18553-y}{doi:10.1038/s41467-020-18553-y}
+
+\bibitem{Raichev2022}
+O.~E.~Raichev,
+``Superballistic boundary conductance and hydrodynamic transport in microstructures,''
+\textit{Phys. Rev. B} \textbf{106}, 085302 (2022),
+\href{https://doi.org/10.1103/PhysRevB.106.085302}{doi:10.1103/PhysRevB.106.085302}
+
+\bibitem{Stern2022}
+A.~Stern, T.~Scaffidi, O.~Reuven, C.~Kumar, J.~Birkbeck, and S.~Ilani,
+``How electron hydrodynamics can eliminate the Landauer--Sharvin resistance,''
+\textit{Phys. Rev. Lett.} \textbf{129}, 157701 (2022),
+\href{https://doi.org/10.1103/PhysRevLett.129.157701}{doi:10.1103/PhysRevLett.129.157701}
+
+\bibitem{Kohler1948}
+M.~Kohler,
+``Behandlung von Nichtgleichgewichtsvorg\"angen mit Hilfe eines Extremalprinzips,''
+\textit{Z. Phys.} \textbf{124}, 772--789 (1948),
+\href{https://doi.org/10.1007/BF01668909}{doi:10.1007/BF01668909}
+
+\bibitem{LucasHartnoll2018}
+A.~Lucas and S.~A.~Hartnoll,
+``Kinetic theory of transport for inhomogeneous electron fluids,''
+\textit{Phys. Rev. B} \textbf{97}, 045105 (2018),
+\href{https://doi.org/10.1103/PhysRevB.97.045105}{doi:10.1103/PhysRevB.97.045105}
+
+\bibitem{Vladimirov1961}
+V.~S.~Vladimirov,
+``Mathematical problems in the one-velocity theory of particle transport,''
+\textit{Trudy Mat. Inst. Steklov} \textbf{61}, 3--158 (1961).
+
+\bibitem{Davis1966}
+J.~A.~Davis,
+``Variational vacuum boundary conditions for a $P_N$ approximation,''
+\textit{Nucl. Sci. Eng.} \textbf{25}, 189--197 (1966),
+\href{https://doi.org/10.13182/NSE66-A17736}{doi:10.13182/NSE66-A17736}
+
+\bibitem{Ackroyd1978}
+R.~T.~Ackroyd,
+``A finite element method for neutron transport---I. Some theoretical considerations,''
+\textit{Ann. Nucl. Energy} \textbf{5}, 75--94 (1978),
+\href{https://doi.org/10.1016/0306-4549(78)90107-X}{doi:10.1016/0306-4549(78)90107-X}
+
+\bibitem{Ackroyd1981}
+R.~T.~Ackroyd,
+``The why and how of finite elements,''
+\textit{Ann. Nucl. Energy} \textbf{8}, 539--566 (1981),
+\href{https://doi.org/10.1016/0306-4549(81)90125-0}{doi:10.1016/0306-4549(81)90125-0}
+
+\bibitem{CercignaniPagani1966}
+C.~Cercignani and C.~D.~Pagani,
+``Variational approach to boundary-value problems in kinetic theory,''
+\textit{Phys. Fluids} \textbf{9}, 1167--1173 (1966),
+\href{https://doi.org/10.1063/1.1761816}{doi:10.1063/1.1761816}
+
+\bibitem{Loyalka1971}
+S.~K.~Loyalka,
+``Approximate method in the kinetic theory,''
+\textit{Phys. Fluids} \textbf{14}, 2291--2294 (1971),
+\href{https://doi.org/10.1063/1.1693331}{doi:10.1063/1.1693331}
+
+\bibitem{ColePack1975}
+R.~J.~Cole and D.~C.~Pack,
+``Some complementary bivariational principles for linear integral equations of Fredholm type,''
+\textit{Proc. R. Soc. Lond. A} \textbf{347}, 239--252 (1975),
+\href{https://doi.org/10.1098/rspa.1975.0207}{doi:10.1098/rspa.1975.0207}
+
+\bibitem{CherkaievGibiansky1994}
+A.~V.~Cherkaiev and L.~V.~Gibiansky,
+``Variational principles for complex conductivity, viscoelasticity, and similar problems in media with complex moduli,''
+\textit{J. Math. Phys.} \textbf{35}, 127--145 (1994),
+\href{https://doi.org/10.1063/1.530782}{doi:10.1063/1.530782}
+
+\bibitem{Milton2002}
+G.~W.~Milton,
+\textit{The Theory of Composites}
+(Cambridge University Press, Cambridge, 2002).
+
+\bibitem{Steinberg1958}
+M.~S.~Steinberg,
+``Viscosity of the electron gas in metals,''
+\textit{Phys. Rev.} \textbf{109}, 1486--1492 (1958),
+\href{https://doi.org/10.1103/PhysRev.109.1486}{doi:10.1103/PhysRev.109.1486}
+
+\bibitem{Alekseev2016}
+P.~S.~Alekseev,
+``Negative magnetoresistance in viscous flow of two-dimensional electrons,''
+\textit{Phys. Rev. Lett.} \textbf{117}, 166601 (2016),
+\href{https://doi.org/10.1103/PhysRevLett.117.166601}{doi:10.1103/PhysRevLett.117.166601}
+
+\bibitem{Scaffidi2017}
+T.~Scaffidi, N.~Nandi, B.~Schmidt, A.~P.~Mackenzie, and J.~E.~Moore,
+``Hydrodynamic electron flow and Hall viscosity,''
+\textit{Phys. Rev. Lett.} \textbf{118}, 226601 (2017),
+\href{https://doi.org/10.1103/PhysRevLett.118.226601}{doi:10.1103/PhysRevLett.118.226601}
+
+\bibitem{Berdyugin2019}
+A.~I.~Berdyugin, S.~G.~Xu, F.~M.~D.~Pellegrino, R.~Krishna~Kumar, A.~Principi, I.~Torre, M.~Ben~Shalom, T.~Taniguchi, K.~Watanabe, I.~V.~Grigorieva, M.~Polini, A.~K.~Geim, and D.~A.~Bandurin,
+``Measuring Hall viscosity of graphene's electron fluid,''
+\textit{Science} \textbf{364}, 162--165 (2019),
+\href{https://doi.org/10.1126/science.aau0685}{doi:10.1126/science.aau0685}
+
+\bibitem{Kato1976}
+T.~Kato,
+\textit{Perturbation Theory for Linear Operators}, 2nd ed.
+(Springer, Berlin, 1976).
+
+\bibitem{Bardos1970}
+C.~Bardos,
+``Probl\`emes aux limites pour les \'equations aux d\'eriv\'ees partielles du premier ordre \`a coefficients r\'eels; th\'eor\`emes d'approximation; application \`a l'\'equation de transport,''
+\textit{Ann. Sci. \'Ec. Norm. Sup\'er.} \textbf{3}, 185--233 (1970),
+\href{https://doi.org/10.24033/asens.1190}{doi:10.24033/asens.1190}
+
+\bibitem{DautrayLions1993}
+R.~Dautray and J.-L.~Lions,
+\textit{Mathematical Analysis and Numerical Methods for Science and Technology, Vol.~6: Evolution Problems II}
+(Springer, Berlin, 1993).
+
+\bibitem{Hasimoto1958}
+H.~Hasimoto,
+``On the flow of a viscous fluid past a thin screen at small Reynolds numbers,''
+\textit{J. Phys. Soc. Jpn.} \textbf{13}, 633--639 (1958),
+\href{https://doi.org/10.1143/JPSJ.13.633}{doi:10.1143/JPSJ.13.633}
+
+\bibitem{Sampson1891}
+R.~A.~Sampson,
+``On Stokes's current function,''
+\textit{Philos. Trans. R. Soc. Lond. A} \textbf{182}, 449--518 (1891),
+\href{https://doi.org/10.1098/rsta.1891.0012}{doi:10.1098/rsta.1891.0012}
+
+\bibitem{Watson1944}
+G.~N.~Watson,
+\textit{A Treatise on the Theory of Bessel Functions}, 2nd ed.
+(Cambridge University Press, Cambridge, 1944).
+
+\bibitem{HappelBrenner1983}
+J.~Happel and H.~Brenner,
+\textit{Low Reynolds Number Hydrodynamics}
+(Martinus Nijhoff, The Hague, 1983).
+
+\bibitem{Sneddon1966}
+I.~N.~Sneddon,
+\textit{Mixed Boundary Value Problems in Potential Theory}
+(North-Holland, Amsterdam, 1966).
+
+\bibitem{CookLucas2019}
+C.~Q.~Cook and A.~Lucas,
+``Electron hydrodynamics with a polygonal Fermi surface,''
+\textit{Phys. Rev. B} \textbf{99}, 235148 (2019),
+\href{https://doi.org/10.1103/PhysRevB.99.235148}{doi:10.1103/PhysRevB.99.235148}
+
+\bibitem{Ledwith2019}
+P.~Ledwith, H.~Guo, A.~Shytov, and L.~Levitov,
+``Tomographic dynamics and scale-dependent viscosity in 2D electron systems,''
+\textit{Phys. Rev. Lett.} \textbf{123}, 116601 (2019),
+\href{https://doi.org/10.1103/PhysRevLett.123.116601}{doi:10.1103/PhysRevLett.123.116601}
+
+\end{thebibliography}
+
+\end{document}
